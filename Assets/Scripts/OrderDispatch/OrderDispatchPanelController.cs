@@ -33,6 +33,9 @@ namespace JinChengZhiNong.Dispatch
         [Tooltip("点击智能统筹时的运算动画时长（秒），设为 0 可立即出结果")]
         public float optimizeAnimationDuration = 1.65f;
 
+        [Tooltip("3D 发运演出默认倍速（完整发运原长 29 秒，1.5x 约 19 秒）")]
+        public float defaultDispatchPlaybackSpeed = 1.5f;
+
         [Header("音效占位回调（可直接在 Inspector 绑定 AudioSource.PlayOneShot）")]
         public UnityEvent onButtonClickSfx;
         public UnityEvent onOptimizeSuccessSfx;
@@ -52,6 +55,9 @@ namespace JinChengZhiNong.Dispatch
         private bool suppressSliderEvents;
         private bool isOptimizing;
         private Coroutine optimizeCoroutine;
+        private readonly CitrusDispatchBridge dispatchBridge = new CitrusDispatchBridge();
+        private bool isPlaying3DDispatch;
+        private bool dispatchFastForward;
         private float displayedNetProfit;
         private float targetNetProfit;
         private int mockLevel1PresetIndex;
@@ -127,6 +133,15 @@ namespace JinChengZhiNong.Dispatch
         private UnityEngine.UI.Text computeLiveProfitText;
         private readonly RectTransform[] computePulseDots = new RectTransform[3];
 
+        // 3D 实景发运演出 HUD 与主面板根节点
+        private GameObject dashboardRootObj;
+        private GameObject dispatchHudObj;
+        private UnityEngine.UI.Text dispatchHudSummaryText;
+        private UnityEngine.UI.Text dispatchHudPhaseText;
+        private UnityEngine.UI.Image dispatchHudProgressFill;
+        private UnityEngine.UI.Text dispatchHudTimeText;
+        private UnityEngine.UI.Text dispatchSpeedBtnLabel;
+
         // 顶部临时通知条（如突发碰伤或模拟第一关入库提示）
         private GameObject toastObj;
         private UnityEngine.UI.Text toastText;
@@ -183,6 +198,7 @@ namespace JinChengZhiNong.Dispatch
             }
 
             InitializeScenarioData(initialBatch);
+            dispatchBridge.TryBindSceneDispatch(defaultDispatchPlaybackSpeed);
             BuildDashboardUi();
             RefreshAllUi(immediateProfitText: true);
 
@@ -190,6 +206,7 @@ namespace JinChengZhiNong.Dispatch
             ShowFeeRules(false);
             ShowCompareModal(false);
             if (computeModal) computeModal.SetActive(false);
+            if (dispatchHudObj) dispatchHudObj.SetActive(false);
         }
 
         private void OnDestroy()
@@ -205,6 +222,23 @@ namespace JinChengZhiNong.Dispatch
 
         private void Update()
         {
+            if (isPlaying3DDispatch)
+            {
+                float elapsed = dispatchBridge.ElapsedSeconds;
+                float total = dispatchBridge.TotalSeconds;
+                if (dispatchHudProgressFill)
+                    dispatchHudProgressFill.rectTransform.anchorMax = new Vector2(dispatchBridge.NormalizedProgress, 1f);
+                if (dispatchHudTimeText)
+                    dispatchHudTimeText.text = $"00:{Mathf.FloorToInt(elapsed):00} / 00:{Mathf.RoundToInt(total):00}";
+                if (dispatchHudPhaseText)
+                    dispatchHudPhaseText.text = dispatchBridge.GetCurrentPhaseLabel();
+
+                if (dispatchBridge.IsFinished)
+                {
+                    Exit3DDispatchShow(completed: true);
+                }
+            }
+
             // 净收益数字平滑滚动反馈
             if (heroNetProfitText != null && Mathf.Abs(displayedNetProfit - targetNetProfit) > 0.05f)
             {
@@ -308,23 +342,29 @@ namespace JinChengZhiNong.Dispatch
 
             var rootRt = canvasObj.GetComponent<RectTransform>();
 
+            // 主调度台容器（播放 3D 实景发运时整体隐藏，露出底层工厂与货车镜头）
+            var dashRt = new GameObject("DashboardRoot", typeof(RectTransform)).GetComponent<RectTransform>();
+            dashRt.SetParent(rootRt, false);
+            StretchFull(dashRt);
+            dashboardRootObj = dashRt.gameObject;
+
             // 页面底板
-            var bg = CreatePanel(rootRt, "PageBackground", OrchardDispatchPalette.PageBg, 0, null);
+            var bg = CreatePanel(dashRt, "PageBackground", OrchardDispatchPalette.PageBg, 0, null);
             StretchFull(bg);
 
             // 顶部极细装饰绿条（呼应团队截图顶部线条感）
-            var topLine = CreatePanel(rootRt, "TopAccentLine", OrchardDispatchPalette.GreenPrimary, 0, null);
+            var topLine = CreatePanel(dashRt, "TopAccentLine", OrchardDispatchPalette.GreenPrimary, 0, null);
             topLine.anchorMin = new Vector2(0f, 1f);
             topLine.anchorMax = new Vector2(1f, 1f);
             topLine.pivot = new Vector2(0.5f, 1f);
             topLine.anchoredPosition = Vector2.zero;
             topLine.sizeDelta = new Vector2(0f, 4f);
 
-            BuildTopHeader(rootRt);
+            BuildTopHeader(dashRt);
 
             // 三栏主体区域（左库存 368px，中订单 748px，右地图+收益 720px，间距 16px，外边距 26px）
             var body = new GameObject("MainBody", typeof(RectTransform)).GetComponent<RectTransform>();
-            body.SetParent(rootRt, false);
+            body.SetParent(dashRt, false);
             body.anchorMin = new Vector2(0f, 0f);
             body.anchorMax = new Vector2(1f, 1f);
             body.offsetMin = new Vector2(26f, 22f);
@@ -355,7 +395,8 @@ namespace JinChengZhiNong.Dispatch
             rightCol.offsetMax = Vector2.zero;
             BuildRightMapAndProfitColumn(rightCol);
 
-            // 弹窗与提示条
+            // 弹窗、3D 实景发运覆盖 HUD 与提示条
+            BuildDispatchCinematicsHud(rootRt);
             BuildTaskCardModal(rootRt);
             BuildFeeRulesModal(rootRt);
             BuildCompareModal(rootRt);
@@ -398,20 +439,28 @@ namespace JinChengZhiNong.Dispatch
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
-            headerVeh1Text = CreateHeaderChip(rightRow, "Veh1Chip", "一号车", OrchardDispatchPalette.GreenSoftBg, OrchardDispatchPalette.GreenPrimary, 215f);
-            headerVeh2Text = CreateHeaderChip(rightRow, "Veh2Chip", "二号车", OrchardDispatchPalette.OrangeSoftBg, OrchardDispatchPalette.OrangePrimary, 215f);
+            float chipWidth = dispatchBridge.HasDispatchScene ? 186f : 215f;
+            headerVeh1Text = CreateHeaderChip(rightRow, "Veh1Chip", "一号车", OrchardDispatchPalette.GreenSoftBg, OrchardDispatchPalette.GreenPrimary, chipWidth);
+            headerVeh2Text = CreateHeaderChip(rightRow, "Veh2Chip", "二号车", OrchardDispatchPalette.OrangeSoftBg, OrchardDispatchPalette.OrangePrimary, chipWidth);
 
-            CreateActionButton(rightRow, "TaskCardBtn", "任务卡", 96f, 38f,
+            CreateActionButton(rightRow, "TaskCardBtn", "任务卡", 90f, 38f,
                 OrchardDispatchPalette.CardBg, OrchardDispatchPalette.InkPrimary, OrchardDispatchPalette.CardBorder,
                 () => { PlayClickSfx(); ShowTaskCard(true); });
 
-            CreateActionButton(rightRow, "FeeRulesBtn", "费用规则", 108f, 38f,
+            CreateActionButton(rightRow, "FeeRulesBtn", "费用规则", 102f, 38f,
                 OrchardDispatchPalette.CardBg, OrchardDispatchPalette.InkPrimary, OrchardDispatchPalette.CardBorder,
                 () => { PlayClickSfx(); ShowFeeRules(true); });
 
-            CreateActionButton(rightRow, "MockL1Btn", "模拟第一关入库", 156f, 38f,
+            CreateActionButton(rightRow, "MockL1Btn", "模拟第一关入库", 148f, 38f,
                 OrchardDispatchPalette.OrangeSoftBg, OrchardDispatchPalette.OrangePrimary, OrchardDispatchPalette.OrangePrimary,
                 () => { PlayClickSfx(); CycleMockLevel1Input(); });
+
+            if (dispatchBridge.HasDispatchScene)
+            {
+                CreateActionButton(rightRow, "Dispatch3DBtn", "3D 实景发车", 132f, 38f,
+                    OrchardDispatchPalette.GreenPrimary, Color.white, null,
+                    () => { PlayClickSfx(); Start3DDispatchShow(useOptimalPlan: isViewingAlgorithm || hasSubmittedComparison); });
+            }
         }
 
         private UnityEngine.UI.Text CreateHeaderChip(RectTransform parent, string name, string initial, Color32 bgCol, Color32 txtCol, float width)
@@ -1225,9 +1274,18 @@ namespace JinChengZhiNong.Dispatch
             bhlg.childForceExpandWidth = true;
             bhlg.childForceExpandHeight = true;
 
-            CreateActionButton(btnRow, "InspectMapBtn", "查看算法路线地图", 200f, 50f,
-                OrchardDispatchPalette.GreenPrimary, Color.white, null,
-                () => { PlayClickSfx(); ShowCompareModal(false); SetViewMode(true); });
+            if (dispatchBridge.HasDispatchScene)
+            {
+                CreateActionButton(btnRow, "InspectMapBtn", "确认方案 · 3D 实景发车 →", 250f, 50f,
+                    OrchardDispatchPalette.GreenPrimary, Color.white, null,
+                    () => { PlayClickSfx(); ShowCompareModal(false); Start3DDispatchShow(useOptimalPlan: true); });
+            }
+            else
+            {
+                CreateActionButton(btnRow, "InspectMapBtn", "查看算法路线地图", 200f, 50f,
+                    OrchardDispatchPalette.GreenPrimary, Color.white, null,
+                    () => { PlayClickSfx(); ShowCompareModal(false); SetViewMode(true); });
+            }
 
             CreateActionButton(btnRow, "BruiseFromCompareBtn", "触发突发：运输碰伤重算", 220f, 50f,
                 OrchardDispatchPalette.AmberSoftBg, OrchardDispatchPalette.AmberWarn, OrchardDispatchPalette.AmberWarn,
@@ -1327,6 +1385,132 @@ namespace JinChengZhiNong.Dispatch
                 boldFont, 17, OrchardDispatchPalette.GreenPrimary, TextAnchor.MiddleCenter);
 
             computeModal.SetActive(false);
+        }
+
+        private void BuildDispatchCinematicsHud(RectTransform root)
+        {
+            var hud = new GameObject("DispatchCinematicsHud", typeof(RectTransform)).GetComponent<RectTransform>();
+            hud.SetParent(root, false);
+            StretchFull(hud);
+            dispatchHudObj = hud.gameObject;
+
+            // 左上角轻量化悬浮状态卡
+            var topCard = CreatePanel(hud, "DispatchStatusCard", new Color32(255, 255, 255, 236), 14, OrchardDispatchPalette.CardBorder);
+            topCard.anchorMin = new Vector2(0f, 1f);
+            topCard.anchorMax = new Vector2(0f, 1f);
+            topCard.pivot = new Vector2(0f, 1f);
+            topCard.anchoredPosition = new Vector2(28f, -24f);
+            topCard.sizeDelta = new Vector2(460f, 118f);
+
+            var topPad = CreatePaddedContainer(topCard, "Inner", 18f);
+            CreateLabel(topPad, "Eyebrow", "第二关 · 3D 实景发运演出",
+                new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -22f), Vector2.zero,
+                boldFont, 14, OrchardDispatchPalette.GreenPrimary, TextAnchor.MiddleLeft);
+
+            dispatchHudSummaryText = CreateLabel(topPad, "Summary", "",
+                new Vector2(0f, 0.34f), new Vector2(1f, 0.72f), Vector2.zero, Vector2.zero,
+                boldFont, 16, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+
+            dispatchHudPhaseText = CreateLabel(topPad, "Phase", "1/3  智能分选中心码垛与托盘汇集…",
+                new Vector2(0f, 0f), new Vector2(1f, 0.34f), Vector2.zero, Vector2.zero,
+                regularFont, 14, OrchardDispatchPalette.InkSecondary, TextAnchor.MiddleLeft);
+
+            // 底部精简进度与跳过控制条
+            var botBar = CreatePanel(hud, "DispatchBottomBar", new Color32(255, 255, 255, 236), 14, OrchardDispatchPalette.CardBorder);
+            botBar.anchorMin = new Vector2(0f, 0f);
+            botBar.anchorMax = new Vector2(1f, 0f);
+            botBar.pivot = new Vector2(0.5f, 0f);
+            botBar.anchoredPosition = new Vector2(0f, 22f);
+            botBar.sizeDelta = new Vector2(-56f, 62f);
+
+            var track = CreatePanel(botBar, "ProgressTrack", OrchardDispatchPalette.TrackBg, 6, null);
+            track.anchorMin = new Vector2(0f, 0.5f);
+            track.anchorMax = new Vector2(1f, 0.5f);
+            track.offsetMin = new Vector2(22f, -6f);
+            track.offsetMax = new Vector2(-430f, 6f);
+
+            var fill = CreatePanel(track, "Fill", OrchardDispatchPalette.GreenPrimary, 6, null);
+            fill.anchorMin = new Vector2(0f, 0f);
+            fill.anchorMax = new Vector2(0f, 1f);
+            fill.offsetMin = Vector2.zero;
+            fill.offsetMax = Vector2.zero;
+            dispatchHudProgressFill = fill.GetComponent<UnityEngine.UI.Image>();
+
+            dispatchHudTimeText = CreateLabel(botBar, "TimeText", "00:00 / 00:29",
+                new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(-416f, 0f), new Vector2(-296f, 0f),
+                boldFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleCenter);
+
+            var speedBtn = CreateActionButtonAnchored(botBar, "SpeedToggleBtn", "2× 加速",
+                new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-286f, -20f), new Vector2(-178f, 20f),
+                OrchardDispatchPalette.CardSubtleBg, OrchardDispatchPalette.GreenPrimary, OrchardDispatchPalette.GreenPrimary,
+                () => { PlayClickSfx(); ToggleDispatchSpeed(); });
+            dispatchSpeedBtnLabel = speedBtn.GetComponentInChildren<UnityEngine.UI.Text>();
+
+            CreateActionButtonAnchored(botBar, "SkipDispatchBtn", "跳过 / 返回调度台",
+                new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-166f, -20f), new Vector2(-18f, 20f),
+                OrchardDispatchPalette.OrangePrimary, Color.white, null,
+                () => { PlayClickSfx(); Exit3DDispatchShow(completed: false); });
+
+            dispatchHudObj.SetActive(false);
+        }
+
+        public void Start3DDispatchShow(bool useOptimalPlan)
+        {
+            if (!dispatchBridge.HasDispatchScene)
+            {
+                ShowToast("当前场景未检测到 3D 发运组件（CitrusDispatch），请通过菜单「金橙智农 → 7」一键整合。");
+                return;
+            }
+
+            isViewingAlgorithm = useOptimalPlan;
+            var activeEval = useOptimalPlan ? optimalEval : manualEval;
+            string planTag = useOptimalPlan ? "联合优化最优方案" : "当前人工调度方案";
+            string u = activeInventory != null ? activeInventory.unitLabel : "枚";
+
+            if (dispatchHudSummaryText && activeEval != null)
+            {
+                dispatchHudSummaryText.text =
+                    $"{planTag}  |  装箱 {activeEval.totalAllocatedFruit} {u}  |  预计净收益 {FormatCurrency(activeEval.netProfit)}";
+            }
+
+            dispatchFastForward = false;
+            if (dispatchSpeedBtnLabel) dispatchSpeedBtnLabel.text = "2× 加速";
+            if (dispatchHudProgressFill) dispatchHudProgressFill.rectTransform.anchorMax = new Vector2(0f, 1f);
+            if (dispatchHudTimeText) dispatchHudTimeText.text = $"00:00 / 00:{Mathf.RoundToInt(dispatchBridge.TotalSeconds):00}";
+
+            ShowTaskCard(false);
+            ShowFeeRules(false);
+            ShowCompareModal(false);
+            if (computeModal) computeModal.SetActive(false);
+            if (dashboardRootObj) dashboardRootObj.SetActive(false);
+            if (dispatchHudObj) dispatchHudObj.SetActive(true);
+
+            isPlaying3DDispatch = true;
+            dispatchBridge.StartPlayback(defaultDispatchPlaybackSpeed);
+        }
+
+        private void ToggleDispatchSpeed()
+        {
+            dispatchFastForward = !dispatchFastForward;
+            float speed = dispatchFastForward ? defaultDispatchPlaybackSpeed * 2f : defaultDispatchPlaybackSpeed;
+            dispatchBridge.SetPlaybackSpeed(speed);
+            if (dispatchSpeedBtnLabel)
+                dispatchSpeedBtnLabel.text = dispatchFastForward ? "恢复常速" : "2× 加速";
+        }
+
+        public void Exit3DDispatchShow(bool completed)
+        {
+            isPlaying3DDispatch = false;
+            dispatchBridge.StopAndReset();
+            if (dispatchHudObj) dispatchHudObj.SetActive(false);
+            if (dashboardRootObj) dashboardRootObj.SetActive(true);
+            RefreshAllUi(immediateProfitText: false);
+
+            if (completed)
+            {
+                ShowToast("✓ 3D 实景发运完成！本批脐橙已按调度方案顺利驶离分选中心。", 5f);
+                onOptimizeSuccessSfx?.Invoke();
+            }
         }
 
         private void BuildToastBanner(RectTransform root)

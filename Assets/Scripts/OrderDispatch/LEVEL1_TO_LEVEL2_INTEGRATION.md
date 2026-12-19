@@ -12,8 +12,9 @@
 | `OrchardLevelHandoff.cs` | **第一关 → 第二关交接总线**（静态内存交接 + 事件回调 + JSON 文件读取 + 默认兜底库存） |
 | `OrchardJointOptimizer.cs` | **分拣分配 × 双车路径联合优化求解器**（11 节点整数最小费用流 + 精确双车路径/时间窗枚举 + 突发碰伤重规划） |
 | `OrchardDispatchGraphics.cs` | 视觉色板、动态抗锯齿圆角 9-Slice Sprite、风格化果园配送底图与动态路线/车辆动画渲染 |
-| `OrderDispatchPanelController.cs` | 第二关完整交互面板（前置任务卡、三栏调度台、人工/算法地图切换、费用规则弹窗、联合对比结算弹窗、突发碰伤重算） |
-| `Editor/OrderDispatchEditorTools.cs` | Unity 顶部菜单 `金橙智农/4~6`：一键建场景、挂入当前场景、运行算法自检 |
+| `CitrusDispatchBridge.cs` | **队友 3D 发运包（`CitrusDispatch.DispatchCycle`）零耦合反射桥接**，自动检测场景中是否含 `DispatchLine`，支持待命/倍速/跳过/阶段文案 |
+| `OrderDispatchPanelController.cs` | 第二关完整交互面板（前置任务卡、三栏调度台、人工/算法地图切换、费用规则弹窗、分阶段求解动画、联合对比结算弹窗、3D 实景发车覆盖 HUD、突发碰伤重算） |
+| `Editor/OrderDispatchEditorTools.cs` | Unity 顶部菜单 `金橙智农/4~7`：一键建场景、挂入当前场景、运行算法自检、一键整合 3D 发运实景到第二关场景 |
 
 ---
 

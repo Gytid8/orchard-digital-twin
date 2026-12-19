@@ -127,6 +127,42 @@ namespace JinChengZhiNong.Dispatch.Editor
             RunJointOptimizerSelfTest();
         }
 
+        [MenuItem("金橙智农/7. 一键整合 3D 发运实景到第二关场景")]
+        public static void IntegrateCitrusDispatchIntoLevel2Scene()
+        {
+            const string demoScenePath = "Assets/CitrusDispatch/Demo.unity";
+            if (!File.Exists(demoScenePath))
+            {
+                Debug.LogWarning(
+                    "[金橙智农] 未检测到 Assets/CitrusDispatch/Demo.unity。" +
+                    "请先导入 Factory/Dispatch/CitrusDispatch-2022.unitypackage（Unity 2022.3 主仓库）" +
+                    "或 CitrusDispatch-Unity6.unitypackage（Unity 6 工程）后再执行本菜单。");
+                return;
+            }
+
+            EditorSceneManager.OpenScene(demoScenePath, OpenSceneMode.Single);
+
+            var existing = Object.FindFirstObjectByType<OrderDispatchPanelController>();
+            if (existing == null)
+            {
+                var hostObj = new GameObject("OrderDispatchSystem");
+                var ctrl = hostObj.AddComponent<OrderDispatchPanelController>();
+                ctrl.showTaskCardOnStart = true;
+                ctrl.allowDefaultFallbackInventory = true;
+                ctrl.defaultDispatchPlaybackSpeed = 1.5f;
+            }
+
+            string dir = Path.GetDirectoryName(Level2ScenePath);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+
+            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), Level2ScenePath);
+            EnsureSceneInBuildSettings(Level2ScenePath);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            Debug.Log($"[金橙智农] 已将 3D 发运实景 (CitrusDispatch/Demo.unity) 与第二关联合调度台整合保存为：{Level2ScenePath}（已加入 Build Settings）。点击 Play 即可体验！");
+        }
+
         private static void EnsureSceneInBuildSettings(string scenePath)
         {
             var list = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
