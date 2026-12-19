@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 96" width="1155" height="288" aria-label="第二关收起小卡">
+  <defs>
+    <filter id="shSm" x="-6%" y="-10%" width="112%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#361C0A" flood-opacity="0.25" />
+    </filter>
+    <linearGradient id="tabSm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E1B" />
+      <stop offset="100%" stop-color="#EA6A12" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(20, 10)" filter="url(#shSm)">
+    <path d="M0,7 L2,2 L7,0 L332,0 L350,18 L350,65 L348,70 L343,72 L7,72 L2,70 L0,65 Z"
+          fill="#FFFBF2" stroke="#E9B872" stroke-width="1.2" />
+    <path d="M-12,21 L-10,18 L30,18 L39,35.5 L30,53 L-10,53 L-12,50 Z" fill="url(#tabSm)" />
+    <text x="12" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFDF8" font-family="Microsoft YaHei, PingFang SC, sans-serif">01</text>
+
+    <text x="50" y="28" font-size="18.5" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">精准分选与订单调度</text>
+    <rect x="228" y="12" width="68" height="20" rx="10" fill="#E6F3EF" />
+    <text x="262" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">第二关</text>
+
+    <text x="50" y="56" font-size="14.5" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">已配库存 <tspan font-weight="700" fill="#EA6A12">0/330</tspan>  ·  预估净利 <tspan font-weight="700" fill="#EA6A12">¥0</tspan></text>
+  </g>
+</svg>

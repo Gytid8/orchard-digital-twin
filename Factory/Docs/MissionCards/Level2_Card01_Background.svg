@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 400" width="1416" height="800" aria-label="第二关任务卡 01 精准分选与订单调度">
+  <defs>
+    <filter id="shL2" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#361C0A" flood-opacity="0.28" />
+    </filter>
+    <linearGradient id="tabOrg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E1B" />
+      <stop offset="100%" stop-color="#EA6A12" />
+    </linearGradient>
+    <linearGradient id="btnOrg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F48A18" />
+      <stop offset="100%" stop-color="#EA6A12" />
+    </linearGradient>
+    <linearGradient id="bgPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="100%" stop-color="#FFF5E2" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(18, 6)" filter="url(#shL2)">
+    <!-- Chamfered card silhouette (680x382, top-right cut 39) -->
+    <path d="M0,10 L3,3 L10,0 L641,0 L680,39 L680,372 L677,379 L670,382 L10,382 L3,379 L0,372 Z"
+          fill="url(#bgPaper)" />
+    <!-- Top orange accent strip (echoing StoryRecapBackdrop) -->
+    <rect x="276" y="0" width="128" height="4.5" rx="2" fill="#EA6A12" />
+    <!-- Inner gold border -->
+    <path d="M8,16 L10.5,10.5 L16,8 L637,8 L672,43 L672,366 L669.5,371.5 L664,374 L16,374 L10.5,371.5 L8,366 Z"
+          fill="none" stroke="#E9B872" stroke-width="1.4" />
+
+    <!-- Left arrow number tab -->
+    <path d="M-13,44 L-10,41 L57,41 L70,70 L57,99 L-10,99 L-13,96 Z" fill="url(#tabOrg)" />
+    <text x="26" y="81" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFDF8" font-family="Microsoft YaHei, PingFang SC, sans-serif">01</text>
+
+    <!-- Eyebrow pill -->
+    <rect x="88" y="21" width="248" height="26" rx="13" fill="#FFECCE" />
+    <circle cx="104" cy="34" r="4.5" fill="#EA6A12" />
+    <text x="115" y="39.5" font-size="14" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">第二关  ·  任务背景与规则速览</text>
+
+    <!-- Main Title -->
+    <text x="88" y="88" font-size="34" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">精准分选与订单调度</text>
+    <!-- Dual-tone divider -->
+    <rect x="88" y="101" width="116" height="2.4" rx="1" fill="#EA6A12" />
+    <rect x="208" y="101.6" width="424" height="1.2" fill="#2A8C82" fill-opacity="0.45" />
+
+    <!-- Background & Goal 2-line intro -->
+    <text x="88" y="125" font-size="15.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">鲜橙已过线分级入库，但各订单对<tspan font-weight="700" fill="#B84804">果品等级、收购单价与运输成本</tspan>各不相同。</text>
+    <text x="88" y="147" font-size="15.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">请在不超库存、不超需求、不混次果的前提下，统筹分拣配单，冲刺最高<tspan font-weight="700" fill="#195E57">净利润</tspan>！</text>
+
+    <!-- Main Dual-Panel Data Board (Inventory + Orders & Shipping) -->
+    <rect x="44" y="162" width="594" height="136" rx="8" fill="#EDF6F3" stroke="#99C7BD" stroke-width="1.2" />
+
+    <!-- Left Column: Inventory Card -->
+    <text x="60" y="185" font-size="15.5" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">本批分级库存（可配 330 个）</text>
+    <!-- Grade A -->
+    <rect x="60" y="195" width="106" height="40" rx="6" fill="#FFFDF8" stroke="#E9B872" stroke-width="1" />
+    <rect x="60" y="195" width="5" height="40" rx="2" fill="#EA6A12" />
+    <text x="72" y="212" font-size="12.5" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">精品果 A</text>
+    <text x="72" y="229" font-size="14" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">100 个</text>
+    <!-- Grade B -->
+    <rect x="174" y="195" width="106" height="40" rx="6" fill="#FFFDF8" stroke="#99C7BD" stroke-width="1" />
+    <rect x="174" y="195" width="5" height="40" rx="2" fill="#2A8C82" />
+    <text x="186" y="212" font-size="12.5" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">普通果 B</text>
+    <text x="186" y="229" font-size="14" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, sans-serif">150 个</text>
+    <!-- Grade C -->
+    <rect x="60" y="243" width="106" height="40" rx="6" fill="#FFFDF8" stroke="#C5D5CF" stroke-width="1" />
+    <rect x="60" y="243" width="5" height="40" rx="2" fill="#D49A2A" />
+    <text x="72" y="260" font-size="12.5" font-weight="700" fill="#7D5410" font-family="Microsoft YaHei, PingFang SC, sans-serif">加工果 C</text>
+    <text x="72" y="277" font-size="14" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">80 个</text>
+    <!-- Grade D -->
+    <rect x="174" y="243" width="106" height="40" rx="6" fill="#FDF2EE" stroke="#E0A596" stroke-width="1" />
+    <rect x="174" y="243" width="5" height="40" rx="2" fill="#C94A38" />
+    <text x="186" y="260" font-size="12.5" font-weight="700" fill="#A63424" font-family="Microsoft YaHei, PingFang SC, sans-serif">次果 D · 禁发</text>
+    <text x="186" y="277" font-size="14" font-weight="700" fill="#A63424" font-family="Microsoft YaHei, PingFang SC, sans-serif">20 个</text>
+
+    <!-- Vertical Divider -->
+    <rect x="294" y="176" width="1.2" height="108" fill="#A9CFC5" />
+
+    <!-- Right Column: Orders + Grade + Price + Shipping Cost -->
+    <text x="309" y="185" font-size="15.5" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">市场订单规则（等级 / 售价 / 运费）</text>
+
+    <!-- Order 1 -->
+    <rect x="309" y="195" width="314" height="27" rx="5" fill="#FFFDF8" stroke="#E5D1B3" stroke-width="1" />
+    <text x="319" y="213" font-size="13" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">精品礼盒</text>
+    <text x="383" y="213" font-size="12.5" fill="#6B4423" font-family="Microsoft YaHei, PingFang SC, sans-serif">需 80 · 仅收 A</text>
+    <text x="613" y="213" text-anchor="end" font-size="12.5" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">¥5.0  <tspan fill="#195E57">运费¥1.2</tspan></text>
+
+    <!-- Order 2 -->
+    <rect x="309" y="227" width="314" height="27" rx="5" fill="#FFFDF8" stroke="#C5DDD6" stroke-width="1" />
+    <text x="319" y="245" font-size="13" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">社区商超</text>
+    <text x="383" y="245" font-size="12.5" fill="#6B4423" font-family="Microsoft YaHei, PingFang SC, sans-serif">需 160 · 收 A/B</text>
+    <text x="613" y="245" text-anchor="end" font-size="12.5" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">¥3.0  <tspan fill="#195E57">运费¥0.5</tspan></text>
+
+    <!-- Order 3 -->
+    <rect x="309" y="259" width="314" height="27" rx="5" fill="#FFFDF8" stroke="#C5DDD6" stroke-width="1" />
+    <text x="319" y="277" font-size="13" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">果汁加工</text>
+    <text x="383" y="277" font-size="12.5" fill="#6B4423" font-family="Microsoft YaHei, PingFang SC, sans-serif">需 100 · 收 A/B/C</text>
+    <text x="613" y="277" text-anchor="end" font-size="12.5" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">¥1.0  <tspan fill="#195E57">运费¥0.2</tspan></text>
+
+    <!-- Bottom Divider -->
+    <rect x="44" y="310" width="594" height="1.2" fill="#E8D2B0" />
+
+    <!-- Bottom Rule Chips -->
+    <rect x="44" y="325" width="90" height="28" rx="14" fill="#E6F3EF" />
+    <text x="89" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">✓ 不超库存</text>
+
+    <rect x="142" y="325" width="90" height="28" rx="14" fill="#E6F3EF" />
+    <text x="187" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">✓ 严守等级</text>
+
+    <rect x="240" y="325" width="112" height="28" rx="14" fill="#FFECCE" />
+    <text x="296" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">★ 扣运费看净利</text>
+
+    <!-- CTA Button -->
+    <rect x="438" y="320" width="200" height="42" rx="21" fill="url(#btnOrg)" />
+    <text x="538" y="347" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif">进入订单分配 »</text>
+  </g>
+</svg>

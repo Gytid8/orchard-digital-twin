@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 380" width="1416" height="760" aria-label="第二关任务卡 02 挑战整数规划最优解">
+  <defs>
+    <filter id="shC2" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#361C0A" flood-opacity="0.28" />
+    </filter>
+    <linearGradient id="tabTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A8C82" />
+      <stop offset="100%" stop-color="#195E57" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(18, 6)" filter="url(#shC2)">
+    <path d="M0,10 L3,3 L10,0 L641,0 L680,39 L680,352 L677,359 L670,362 L10,362 L3,359 L0,352 Z"
+          fill="#FFFDF8" />
+    <rect x="276" y="0" width="128" height="4.5" rx="2" fill="#195E57" />
+    <path d="M8,16 L10.5,10.5 L16,8 L637,8 L672,43 L672,346 L669.5,351.5 L664,354 L16,354 L10.5,351.5 L8,346 Z"
+          fill="none" stroke="#99C7BD" stroke-width="1.4" />
+
+    <path d="M-13,44 L-10,41 L57,41 L70,70 L57,99 L-10,99 L-13,96 Z" fill="url(#tabTeal)" />
+    <text x="26" y="81" text-anchor="middle" font-size="30" font-weight="700" fill="#FFFDF8" font-family="Microsoft YaHei, PingFang SC, sans-serif">02</text>
+
+    <rect x="88" y="21" width="248" height="26" rx="13" fill="#E6F3EF" />
+    <circle cx="104" cy="34" r="4.5" fill="#195E57" />
+    <text x="115" y="39.5" font-size="14" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">第二关  ·  人工配单 vs 智能统筹</text>
+
+    <text x="88" y="88" font-size="34" font-weight="700" fill="#361C0A" font-family="Microsoft YaHei, PingFang SC, sans-serif">挑战整数规划最优解</text>
+    <rect x="88" y="101" width="116" height="2.4" rx="1" fill="#195E57" />
+    <rect x="208" y="101.6" width="424" height="1.2" fill="#EA6A12" fill-opacity="0.45" />
+
+    <text x="88" y="128" font-size="14.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">先手动调参提交方案，再一键运行「智能统筹」算法，同屏比拼净利润与订单履约率！</text>
+
+    <!-- 2 Step Comparison Boxes -->
+    <rect x="52" y="150" width="276" height="114" rx="8" fill="#FFF7EA" stroke="#E9B872" stroke-width="1.2" />
+    <text x="70" y="177" font-size="16" font-weight="700" fill="#B84804" font-family="Microsoft YaHei, PingFang SC, sans-serif">Step 1 · 玩家手动分配</text>
+    <text x="70" y="203" font-size="13.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 拖动滑块 / +- 分配 A、B、C 给三张订单</text>
+    <text x="70" y="226" font-size="13.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 实时扣减运输成本，防超库存/错等级</text>
+    <text x="70" y="249" font-size="13.5" fill="#4A2912" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 点击提交，锁定人工净利润成绩</text>
+
+    <rect x="352" y="150" width="278" height="114" rx="8" fill="#EDF6F3" stroke="#99C7BD" stroke-width="1.2" />
+    <text x="370" y="177" font-size="16" font-weight="700" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">Step 2 · 一键智能统筹对比</text>
+    <text x="370" y="203" font-size="13.5" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 同一库存与订单，跑整数规划精确求解</text>
+    <text x="370" y="226" font-size="13.5" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 同屏对比净利润差（多赚 +XX 元）</text>
+    <text x="370" y="249" font-size="13.5" fill="#195E57" font-family="Microsoft YaHei, PingFang SC, sans-serif">• 直观展示订单满足率与成本节省</text>
+
+    <rect x="44" y="284" width="594" height="1.2" fill="#D4E8E2" />
+    <text x="52" y="324" font-size="13.5" fill="#6B4423" font-family="Microsoft YaHei, PingFang SC, sans-serif">提示：高阶订单单价高但运费也更高，注意权衡单果净利！</text>
+    <rect x="442" y="298" width="196" height="42" rx="21" fill="#195E57" />
+    <text x="540" y="325" text-anchor="middle" font-size="17.5" font-weight="700" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif">开始调配对比 »</text>
+  </g>
+</svg>
