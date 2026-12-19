@@ -4,6 +4,8 @@
 
 ![第一关实测](Docs/Level01/Screens/01.jpg)
 
+已有 Unity 工程只想导入关卡，请看 [Unity 资源包与导入方法](Delivery/README.md)。
+
 ## 怎么开始
 
 1. 试玩版请解压整个 ZIP，双击 `Orchard.exe`。同目录的 `Orchard_Data`、DLL 等必须一起保留。
@@ -57,4 +59,5 @@
 下图是 Blender 渲染。Unity 版复用网格、简化树干与部分植被，并将程序材质转换为可绑定的基础材质，光影和细节会有差异。
 
 ![果园入口](Orchard/Docs/Entry.png)
+
 
