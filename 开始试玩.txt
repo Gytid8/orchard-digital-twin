@@ -1,0 +1,16 @@
+﻿金橙智农　第一关 · Windows 64 位试玩
+
+1. 解压整个 ZIP 到本地文件夹，双击 Orchard.exe。保留同目录的 Orchard_Data、MonoBleedingEdge、D3D12 和 DLL。无需安装 Unity。
+2. 点击「进入体验」。看完三幕或点「跳过剧情」，进入第一关。
+3. 每步先读橙枝任务卡，点绿色按钮继续。随时点左上角回看，关闭回看后继续当前任务。
+4. 选树时点击右侧 T01 树冠。标注两张图，每张 10 颗，逐个点击，点错可撤销。标齐后点「确认本图」。
+5. 观察放大的橙子，拖到对应果篮或点果篮。分错按提示重试，20 颗归篮后确认。
+6. 点「开始检测」播放 AI 模拟，点「观看分选」看自动过场，点「查看结算」对比两种方式。点「再来一局」重新开始。退出请关闭窗口。
+7. 演示用分级、单价和 AI 回放均为教学示例。人工首次分级错误影响正确率，改正后仍按最终级别计价。
+
+Unity 6 工程与开发说明
+https://github.com/Gytid8/orchard-digital-twin/tree/unity6/level01-citrus-tasks
+https://github.com/Gytid8/orchard-digital-twin/blob/unity6/level01-citrus-tasks/Docs/Level01/README.md
+
+本版本由 Unity 6000.3.25f1 构建。字体授权见 OFL.txt。
+
