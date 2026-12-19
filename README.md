@@ -1,6 +1,19 @@
 # orchard-digital-twin
 
-融合AI视觉采摘与智能订单调度的果园数字孪生系统
+**金橙智农** —— 融合AI视觉采摘与智能订单调度的果园数字孪生系统
+
+## 金橙智农 · 前情提要（Unity 嵌入视频版）
+
+本仓库根目录已配置为 Unity 工程（`Unity 6000.3.25f1`，同时兼容 `2022.3.x`，内置离线 `com.coplaydev.unity-mcp` 插件），拉取后可直接用 Unity Hub 打开根目录运行：
+
+* **入口场景**：`Assets/Scenes/PrologueScene.unity`（已配置为 Build Settings 第 0 场景）
+* **核心脚本**：
+  * 运行时控制器：[OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs)（自动适配 16:9 画面、兼容新旧 Input System、`VideoPlayer` + `RenderTexture` 无缝切换三幕 MP4 与首帧防闪烁、键盘 `←`/`→`/`Space`/`Esc` 快捷键支持）
+  * 编辑器菜单：[OrchardPrologueEditorTools.cs](Assets/Scripts/StoryRecap/Editor/OrchardPrologueEditorTools.cs)（顶部菜单 **`金橙智农`** 一键重建场景与资源校验）
+* **嵌入视频与 UI 资源**：`Assets/StreamingAssets/StoryRecap/`
+  * `StoryShot1.mp4` / `StoryShot2.mp4` / `StoryShot3.mp4`（三幕实拍 H.264 视频及 `.jpg` 首帧封面）
+  * `StoryRecapBackdrop.png`（果园柔焦背景 + 暖杏磨砂玻璃卡片 + 果园淡橙水印）与圆角视频遮罩/按钮贴图
+* **接入第一关**：在 `PrologueScene` 中选中 `OrchardStoryRecap`，在 Inspector 填写 **`nextSceneName`**（或代码监听 `OnPrologueCompleted` 事件），即可在点击「跳过剧情」或第三幕「开启第一关」后平滑切入第一关。
 
 ## 秭归果园 · Unity 接入
 
