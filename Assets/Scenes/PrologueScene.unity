@@ -252,7 +252,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f4c12e7b3d4910a5e6d82f1b0c9341, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nextSceneName: 
+  showStartScreenFirst: 1
+  nextSceneName: Entrance
   playVideoAudio: 1
   enableKeyboardNavigation: 1
   acts:

@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PrologueScene.unity
     guid: b7e2d49f3a1c482091d5c6e4a3f28019
+  - enabled: 1
+    path: Assets/ZiguiOrchard/Entrance.unity
+    guid: 95989f2ab6dc804409858d9f9d609982
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

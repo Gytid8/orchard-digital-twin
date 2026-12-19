@@ -2,18 +2,18 @@
 
 **金橙智农** —— 融合AI视觉采摘与智能订单调度的果园数字孪生系统
 
-## 金橙智农 · 前情提要（Unity 嵌入视频版）
+## 金橙智农 · Unity 一体化工程（启动首页 → 前情提要 → 秭归果园 3D 实景）
 
-本仓库根目录已配置为 Unity 工程（`Unity 6000.3.25f1`，同时兼容 `2022.3.x`，内置离线 `com.coplaydev.unity-mcp` 插件），拉取后可直接用 Unity Hub 打开根目录运行：
+本仓库根目录已整合为完整 Unity 工程（`Unity 6000.3.25f1`，同时兼容 `2022.3.x`，内置离线 `com.coplaydev.unity-mcp` 插件），队友拉取后可直接用 Unity Hub 打开根目录运行：
 
-* **入口场景**：`Assets/Scenes/PrologueScene.unity`（已配置为 Build Settings 第 0 场景）
-* **核心脚本**：
-  * 运行时控制器：[OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs)（自动适配 16:9 画面、兼容新旧 Input System、`VideoPlayer` + `RenderTexture` 无缝切换三幕 MP4 与首帧防闪烁、键盘 `←`/`→`/`Space`/`Esc` 快捷键支持）
-  * 编辑器菜单：[OrchardPrologueEditorTools.cs](Assets/Scripts/StoryRecap/Editor/OrchardPrologueEditorTools.cs)（顶部菜单 **`金橙智农`** 一键重建场景与资源校验）
-* **嵌入视频与 UI 资源**：`Assets/StreamingAssets/StoryRecap/`
-  * `StoryShot1.mp4` / `StoryShot2.mp4` / `StoryShot3.mp4`（三幕实拍 H.264 视频及 `.jpg` 首帧封面）
-  * `StoryRecapBackdrop.png`（果园柔焦背景 + 暖杏磨砂玻璃卡片 + 果园淡橙水印）与圆角视频遮罩/按钮贴图
-* **接入第一关**：在 `PrologueScene` 中选中 `OrchardStoryRecap`，在 Inspector 填写 **`nextSceneName`**（或代码监听 `OnPrologueCompleted` 事件），即可在点击「跳过剧情」或第三幕「开启第一关」后平滑切入第一关。
+* **一键体验链路（Build Settings 已配好）**：
+  1. **启动首页**：`Assets/Scenes/PrologueScene.unity` 自动加载 Codex 制作的「金橙智农」启动封面（`StartScreen.png`），悬停发光点击 **「进入体验 →」**（或按 `Enter`/`Space`）平滑淡入前情提要。
+  2. **三幕嵌入视频前情提要**：由 [OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs) 驱动，支持三幕 H.264 视频循环播放、圆角遮罩、首帧防闪烁、键盘 `←`/`→`/`Space`/`Esc` 快捷键，点击「跳过剧情 »」或第三幕「开启第一关 »」平滑切换至果园 3D 场景。
+  3. **秭归果园 3D 实景**：已无损解包 `Orchard/Unity/ZiguiOrchard.unitypackage` 至 `Assets/ZiguiOrchard/`（完整保留原始 GUID 与 `Entrance.unity`、`ZiguiOrchard.prefab`、70 个材质及 `ZiguiMaterials.cs`）；进入 `Entrance.unity` 时 [ZiguiOrchardRuntimeBridge.cs](Assets/Scripts/Orchard/ZiguiOrchardRuntimeBridge.cs) 自动索引 90 棵橙树与 939 颗可采摘 `Pick_*` 果实，支持左键测试采摘与一键返回首页。
+* **URP 材质提示**：若工程运行在 URP 下看到果园材质偏粉，打开 Unity 顶部菜单 **`Tools → Zigui Orchard → Use URP materials`** 即可一键切换；顶部 **`金橙智农`** 菜单也提供一键切场景与全量资源校验。
+* **核心数据与多媒体路径**：
+  * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryShot1~3.mp4/.jpg` 等）
+  * 果园坐标数据：`Assets/StreamingAssets/OrchardData/`（`Trees.csv`、`Fruit.csv`）
 
 ## 秭归果园 · Unity 接入
 
