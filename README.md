@@ -15,6 +15,19 @@
   * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryShot1~3.mp4/.jpg` 等）
   * 果园坐标数据：`Assets/StreamingAssets/OrchardData/`（`Trees.csv`、`Fruit.csv`）
 
+## 智能分选中心 · Unity 分件
+
+**[下载工厂 Unity 包（约 52 MiB）](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)**　·　[工厂 AI 交接说明 Rmd](FACTORY_HANDOFF.Rmd)　·　[总装 Blender](Factory/Source/Citrus.blend)　·　[俯视图](Factory/Docs/A07.png)　·　[分件定位表](Factory/Data/Placement.csv)
+
+使用 Unity 6000.3.25f1 验证。通过 **Assets → Import Package → Custom Package…** 导入，打开 `Assets/ZiguiFactory/` 查看六组资源。包内有 109 个 FBX 和 30 张贴图，导入后由同学在自己的场景里摆放。使用 URP 时请先阅读工厂 Rmd 的材质说明。
+
+<details><summary>查看分选中心总装效果和内部布局</summary>
+
+![分选中心正立面，Blender 渲染](Factory/Docs/A01.png)
+![分选中心揭顶轴测，Blender 渲染](Factory/Docs/A04.png)
+
+</details>
+
 ## 秭归果园 · Unity 接入
 
 **[下载完整 Unity 包（约 53 MB）](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Orchard/Unity/ZiguiOrchard.unitypackage)**　·　[给 AI 的接入说明](AI_HANDOFF.Rmd)　·　[树号及地形图](Orchard/Docs/Plan.png)
