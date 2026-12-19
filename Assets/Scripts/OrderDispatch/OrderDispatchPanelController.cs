@@ -123,6 +123,10 @@ namespace JinChengZhiNong.Dispatch
         private UnityEngine.UI.Text compareTableLeftText;
         private UnityEngine.UI.Text compareTableRightText;
         private UnityEngine.UI.Text compareInsightsText;
+        private RectTransform compareHumanTrackRoot;
+        private UnityEngine.UI.Text compareHumanTrackSummaryText;
+        private RectTransform compareAlgoTrackRoot;
+        private UnityEngine.UI.Text compareAlgoTrackSummaryText;
 
         // 智能运算进度动画弹窗
         private GameObject computeModal;
@@ -1090,17 +1094,43 @@ namespace JinChengZhiNong.Dispatch
 
         private void BuildTaskCardModal(RectTransform root)
         {
-            var overlay = CreatePanel(root, "TaskCardModal", OrchardDispatchPalette.OverlayDim, 0, null);
+            bool has3D = dispatchBridge.HasDispatchScene;
+            var overlayBg = has3D ? new Color32(14, 28, 22, 72) : OrchardDispatchPalette.OverlayDim;
+            var overlay = CreatePanel(root, "TaskCardModal", overlayBg, 0, null);
             StretchFull(overlay);
             taskCardModal = overlay.gameObject;
 
-            var dialog = CreateCard(overlay, "Dialog");
-            dialog.anchorMin = new Vector2(0.5f, 0.5f);
-            dialog.anchorMax = new Vector2(0.5f, 0.5f);
-            dialog.pivot = new Vector2(0.5f, 0.5f);
-            dialog.sizeDelta = new Vector2(780f, 540f);
+            RectTransform dialog;
+            if (has3D)
+            {
+                // 对齐队友 01/06「装箱交接」：左上精致徽章 + 左侧毛玻璃清单卡，右侧留给 3D 智能分选工厂实景
+                var topBadge = CreatePanel(overlay, "TopStageBadge", new Color32(25, 58, 50, 232), 14, null);
+                topBadge.anchorMin = new Vector2(0f, 1f);
+                topBadge.anchorMax = new Vector2(0f, 1f);
+                topBadge.pivot = new Vector2(0f, 1f);
+                topBadge.anchoredPosition = new Vector2(36f, -24f);
+                topBadge.sizeDelta = new Vector2(316f, 40f);
+                CreateLabel(topBadge, "Txt", "装箱交接  |  第二关 / 智能分选中心",
+                    Vector2.zero, Vector2.one, new Vector2(14f, 0f), new Vector2(-14f, 0f),
+                    boldFont, 14, Color.white, TextAnchor.MiddleCenter);
 
-            var pad = CreatePaddedContainer(dialog, "Inner", 32f);
+                dialog = CreatePanel(overlay, "Dialog", new Color32(255, 255, 255, 240), 16, OrchardDispatchPalette.CardBorder);
+                dialog.anchorMin = new Vector2(0f, 0.5f);
+                dialog.anchorMax = new Vector2(0f, 0.5f);
+                dialog.pivot = new Vector2(0f, 0.5f);
+                dialog.anchoredPosition = new Vector2(36f, 12f);
+                dialog.sizeDelta = new Vector2(600f, 620f);
+            }
+            else
+            {
+                dialog = CreateCard(overlay, "Dialog");
+                dialog.anchorMin = new Vector2(0.5f, 0.5f);
+                dialog.anchorMax = new Vector2(0.5f, 0.5f);
+                dialog.pivot = new Vector2(0.5f, 0.5f);
+                dialog.sizeDelta = new Vector2(780f, 540f);
+            }
+
+            var pad = CreatePaddedContainer(dialog, "Inner", 30f);
 
             var badge = CreatePanel(pad, "Badge", OrchardDispatchPalette.GreenSoftBg, 8, null);
             badge.anchorMin = new Vector2(0f, 1f);
@@ -1111,20 +1141,23 @@ namespace JinChengZhiNong.Dispatch
             CreateLabel(badge, "T", "第二关 · 前置任务卡", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero,
                 boldFont, 14, OrchardDispatchPalette.GreenPrimary, TextAnchor.MiddleCenter);
 
-            CreateLabel(pad, "Title", "成为合作社调度长：分拣分配 × 配送路径联合决策",
-                new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -78f), new Vector2(0f, -38f),
-                boldFont, 26, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+            CreateLabel(pad, "Title", has3D ? "本批装箱入库清单\n与联合调度规则" : "成为合作社调度长：分拣分配 × 配送路径联合决策",
+                new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, has3D ? -104f : -78f), new Vector2(0f, -38f),
+                boldFont, has3D ? 25 : 26, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
 
             // 库存承接框
+            float invTop = has3D ? -118f : -92f;
+            float invHeight = has3D ? 112f : 84f;
             var invBox = CreatePanel(pad, "InvSummary", OrchardDispatchPalette.CardSubtleBg, 12, OrchardDispatchPalette.CardBorder);
             invBox.anchorMin = new Vector2(0f, 1f);
             invBox.anchorMax = new Vector2(1f, 1f);
             invBox.pivot = new Vector2(0.5f, 1f);
-            invBox.anchoredPosition = new Vector2(0f, -92f);
-            invBox.sizeDelta = new Vector2(0f, 84f);
+            invBox.anchoredPosition = new Vector2(0f, invTop);
+            invBox.sizeDelta = new Vector2(0f, invHeight);
             taskCardInventorySummaryText = CreateLabel(invBox, "Txt", "", Vector2.zero, Vector2.one,
                 new Vector2(18f, 10f), new Vector2(-18f, -10f), boldFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
             taskCardInventorySummaryText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            taskCardInventorySummaryText.lineSpacing = 1.35f;
 
             string bodyText =
                 "【任务目标】在库存、载重与收货时间窗约束下，最大化合作社联合净收益：\n\n" +
@@ -1133,15 +1166,26 @@ namespace JinChengZhiNong.Dispatch
                 "  3. 人工 vs 算法对比：先动手完成你的方案，点击「提交并智能统筹」，当场揭晓运筹优化带来的利润差！";
 
             var bodyTxt = CreateLabel(pad, "Body", bodyText,
-                new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(4f, 84f), new Vector2(-4f, -196f),
-                regularFont, 16, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
+                new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(4f, has3D ? 20f : 84f), new Vector2(-4f, invTop - invHeight - 20f),
+                regularFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
             bodyTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            bodyTxt.lineSpacing = 1.25f;
+            bodyTxt.lineSpacing = 1.3f;
 
-            CreateActionButtonAnchored(pad, "StartBtn", "了解规则，开始调度 →",
-                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-140f, 0f), new Vector2(140f, 52f),
-                OrchardDispatchPalette.GreenPrimary, Color.white, null,
-                () => { PlayClickSfx(); ShowTaskCard(false); });
+            if (has3D)
+            {
+                // 右下角暖橙主行动按钮（与队友 01 格一致）
+                CreateActionButtonAnchored(overlay, "StartBtn", "→ 进入调度台",
+                    new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-246f, 28f), new Vector2(-36f, 80f),
+                    OrchardDispatchPalette.OrangePrimary, Color.white, null,
+                    () => { PlayClickSfx(); ShowTaskCard(false); });
+            }
+            else
+            {
+                CreateActionButtonAnchored(pad, "StartBtn", "了解规则，开始调度 →",
+                    new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-140f, 0f), new Vector2(140f, 52f),
+                    OrchardDispatchPalette.GreenPrimary, Color.white, null,
+                    () => { PlayClickSfx(); ShowTaskCard(false); });
+            }
         }
 
         private void BuildFeeRulesModal(RectTransform root)
@@ -1197,9 +1241,9 @@ namespace JinChengZhiNong.Dispatch
             dialog.anchorMin = new Vector2(0.5f, 0.5f);
             dialog.anchorMax = new Vector2(0.5f, 0.5f);
             dialog.pivot = new Vector2(0.5f, 0.5f);
-            dialog.sizeDelta = new Vector2(900f, 640f);
+            dialog.sizeDelta = new Vector2(960f, 760f);
 
-            var pad = CreatePaddedContainer(dialog, "Inner", 30f);
+            var pad = CreatePaddedContainer(dialog, "Inner", 28f);
 
             // 高光利润差横幅
             var hero = CreatePanel(pad, "HeroBanner", OrchardDispatchPalette.GreenSoftBg, 14, OrchardDispatchPalette.GreenPrimary);
@@ -1207,7 +1251,7 @@ namespace JinChengZhiNong.Dispatch
             hero.anchorMax = new Vector2(1f, 1f);
             hero.pivot = new Vector2(0.5f, 1f);
             hero.anchoredPosition = Vector2.zero;
-            hero.sizeDelta = new Vector2(0f, 118f);
+            hero.sizeDelta = new Vector2(0f, 110f);
 
             compareHeroDeltaText = CreateLabel(hero, "Delta", "智能统筹多赚 +¥0.00",
                 new Vector2(0f, 0.42f), new Vector2(1f, 1f), new Vector2(20f, 0f), new Vector2(-20f, -8f),
@@ -1223,8 +1267,8 @@ namespace JinChengZhiNong.Dispatch
             cols.anchorMin = new Vector2(0f, 1f);
             cols.anchorMax = new Vector2(1f, 1f);
             cols.pivot = new Vector2(0.5f, 1f);
-            cols.anchoredPosition = new Vector2(0f, -134f);
-            cols.sizeDelta = new Vector2(0f, 250f);
+            cols.anchoredPosition = new Vector2(0f, -124f);
+            cols.sizeDelta = new Vector2(0f, 216f);
             var chlg = cols.GetComponent<HorizontalLayoutGroup>();
             chlg.spacing = 16f;
             chlg.childControlWidth = true;
@@ -1234,29 +1278,48 @@ namespace JinChengZhiNong.Dispatch
 
             var leftCard = CreatePanel(cols, "HumanSummaryCard", OrchardDispatchPalette.CardSubtleBg, 12, OrchardDispatchPalette.CardBorder);
             CreateLabel(leftCard, "HTitle", "人工调度方案", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(18f, -40f), new Vector2(-18f, -10f), boldFont, 19, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+                new Vector2(18f, -38f), new Vector2(-18f, -8f), boldFont, 18, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
             compareTableLeftText = CreateLabel(leftCard, "HBody", "", new Vector2(0f, 0f), new Vector2(1f, 1f),
-                new Vector2(18f, 14f), new Vector2(-18f, -46f), regularFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
-            compareTableLeftText.lineSpacing = 1.35f;
+                new Vector2(18f, 10f), new Vector2(-18f, -42f), regularFont, 14, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
+            compareTableLeftText.lineSpacing = 1.28f;
 
             var rightCard = CreatePanel(cols, "AlgoSummaryCard", OrchardDispatchPalette.GreenSoftBg, 12, OrchardDispatchPalette.GreenPrimary);
             CreateLabel(rightCard, "ATitle", "联合优化算法方案（全局最优）", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(18f, -40f), new Vector2(-18f, -10f), boldFont, 19, OrchardDispatchPalette.GreenPrimary, TextAnchor.MiddleLeft);
+                new Vector2(18f, -38f), new Vector2(-18f, -8f), boldFont, 18, OrchardDispatchPalette.GreenPrimary, TextAnchor.MiddleLeft);
             compareTableRightText = CreateLabel(rightCard, "ABody", "", new Vector2(0f, 0f), new Vector2(1f, 1f),
-                new Vector2(18f, 14f), new Vector2(-18f, -46f), boldFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
-            compareTableRightText.lineSpacing = 1.35f;
+                new Vector2(18f, 10f), new Vector2(-18f, -42f), boldFont, 14, OrchardDispatchPalette.InkPrimary, TextAnchor.UpperLeft);
+            compareTableRightText.lineSpacing = 1.28f;
+
+            // 中部：发车顺序与准时率时间轴色块对比条（借鉴队友 05/06 甘特对比条）
+            var tlCard = CreatePanel(pad, "TimelineCompareCard", OrchardDispatchPalette.CardSubtleBg, 12, OrchardDispatchPalette.CardBorder);
+            tlCard.anchorMin = new Vector2(0f, 1f);
+            tlCard.anchorMax = new Vector2(1f, 1f);
+            tlCard.pivot = new Vector2(0.5f, 1f);
+            tlCard.anchoredPosition = new Vector2(0f, -352f);
+            tlCard.sizeDelta = new Vector2(0f, 176f);
+
+            var tlPad = CreatePaddedContainer(tlCard, "Inner", 16f);
+            CreateLabel(tlPad, "TlTitle", "发车顺序与准时率时间轴对比（色块宽度按装箱量比例，红色表示晚点）",
+                new Vector2(0f, 1f), new Vector2(0.72f, 1f), new Vector2(0f, -24f), Vector2.zero,
+                boldFont, 14, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+            CreateLabel(tlPad, "TlLegend", "■ 一号车   ■ 二号车   ■ 晚点预警",
+                new Vector2(0.70f, 1f), new Vector2(1f, 1f), new Vector2(0f, -24f), Vector2.zero,
+                boldFont, 13, OrchardDispatchPalette.InkSecondary, TextAnchor.MiddleRight);
+
+            BuildTimelineTrackRow(tlPad, "HumanTrack", -36f, "人工方案", out compareHumanTrackRoot, out compareHumanTrackSummaryText);
+            BuildTimelineTrackRow(tlPad, "AlgoTrack", -96f, "联合优化算法", out compareAlgoTrackRoot, out compareAlgoTrackSummaryText);
 
             // 优化亮点诊断
             var insightBox = CreatePanel(pad, "InsightBox", OrchardDispatchPalette.OrangeSoftBg, 12, OrchardDispatchPalette.OrangePrimary);
             insightBox.anchorMin = new Vector2(0f, 0f);
             insightBox.anchorMax = new Vector2(1f, 0f);
             insightBox.pivot = new Vector2(0.5f, 0f);
-            insightBox.anchoredPosition = new Vector2(0f, 70f);
-            insightBox.sizeDelta = new Vector2(0f, 112f);
+            insightBox.anchoredPosition = new Vector2(0f, 64f);
+            insightBox.sizeDelta = new Vector2(0f, 92f);
             compareInsightsText = CreateLabel(insightBox, "InsightTxt", "", Vector2.zero, Vector2.one,
-                new Vector2(18f, 10f), new Vector2(-18f, -10f), regularFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+                new Vector2(18f, 8f), new Vector2(-18f, -8f), regularFont, 14, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
             compareInsightsText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            compareInsightsText.lineSpacing = 1.3f;
+            compareInsightsText.lineSpacing = 1.25f;
 
             // 底部按钮行
             var btnRow = new GameObject("BtnRow", typeof(RectTransform), typeof(HorizontalLayoutGroup)).GetComponent<RectTransform>();
@@ -1542,6 +1605,12 @@ namespace JinChengZhiNong.Dispatch
                     $"精品果 A：{activeInventory.countA} {u}    |    普通果 B：{activeInventory.countB} {u}    |    加工果 C：{activeInventory.countC} {u}    |    不合格剔除 D：{activeInventory.countD} {u}";
             }
             taskCardModal.SetActive(visible);
+
+            // 有 3D 实景时，开局任务卡直接浮在真实分选工厂画面上（对齐 01/06「装箱交接」）
+            if (dispatchBridge.HasDispatchScene && dashboardRootObj && !isPlaying3DDispatch)
+            {
+                dashboardRootObj.SetActive(!visible);
+            }
         }
 
         public void ShowFeeRules(bool visible)
@@ -2228,6 +2297,110 @@ namespace JinChengZhiNong.Dispatch
                 notes.Add("✓ 您的人工分拣结构与双车分区路径已高度接近运筹优化全局最优解，不妨点击下方「触发突发：运输碰伤重算」体验动态决策！");
 
             compareInsightsText.text = string.Join("\n", notes);
+
+            PopulateTimelineTrack(cmp.humanEval, compareHumanTrackRoot, compareHumanTrackSummaryText);
+            PopulateTimelineTrack(cmp.optimalEval, compareAlgoTrackRoot, compareAlgoTrackSummaryText);
+        }
+
+        private void BuildTimelineTrackRow(
+            RectTransform parent, string name, float yTop, string rowLabel,
+            out RectTransform barContainer, out UnityEngine.UI.Text statusText)
+        {
+            var row = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            row.SetParent(parent, false);
+            row.anchorMin = new Vector2(0f, 1f);
+            row.anchorMax = new Vector2(1f, 1f);
+            row.pivot = new Vector2(0.5f, 1f);
+            row.anchoredPosition = new Vector2(0f, yTop);
+            row.sizeDelta = new Vector2(0f, 50f);
+
+            CreateLabel(row, "RowLabel", rowLabel,
+                new Vector2(0f, 0f), new Vector2(0f, 1f), Vector2.zero, new Vector2(124f, 0f),
+                boldFont, 15, OrchardDispatchPalette.InkPrimary, TextAnchor.MiddleLeft);
+
+            barContainer = new GameObject("Bars", typeof(RectTransform), typeof(HorizontalLayoutGroup)).GetComponent<RectTransform>();
+            barContainer.SetParent(row, false);
+            barContainer.anchorMin = new Vector2(0f, 0f);
+            barContainer.anchorMax = new Vector2(1f, 1f);
+            barContainer.offsetMin = new Vector2(130f, 2f);
+            barContainer.offsetMax = new Vector2(-196f, -2f);
+
+            var hlg = barContainer.GetComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 6f;
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+
+            statusText = CreateLabel(row, "Status", "",
+                new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(-188f, 0f), Vector2.zero,
+                boldFont, 14, OrchardDispatchPalette.InkSecondary, TextAnchor.MiddleRight);
+        }
+
+        private void PopulateTimelineTrack(PlanEvaluation eval, RectTransform container, UnityEngine.UI.Text summaryText)
+        {
+            if (!container || eval == null) return;
+            for (int i = container.childCount - 1; i >= 0; i--)
+                Destroy(container.GetChild(i).gameObject);
+
+            int totalStops = 0;
+            int onTimeStops = 0;
+
+            for (int v = 0; v < eval.vehicleRoutes.Count; v++)
+            {
+                var route = eval.vehicleRoutes[v];
+                if (!route.isDispatched) continue;
+
+                for (int s = 0; s < route.stops.Count; s++)
+                {
+                    var stop = route.stops[s];
+                    totalStops++;
+                    bool isLate = stop.lateMinutes > 0.05f;
+                    if (!isLate) onTimeStops++;
+
+                    Color32 blockCol = isLate
+                        ? OrchardDispatchPalette.DangerRed
+                        : (route.vehicleId == 1 ? OrchardDispatchPalette.GreenPrimary : OrchardDispatchPalette.OrangePrimary);
+
+                    var block = CreatePanel(container, $"Stop_{route.vehicleId}_{stop.orderIndex}", blockCol, 9, null);
+                    var le = block.gameObject.AddComponent<LayoutElement>();
+                    le.flexibleWidth = Mathf.Max(1f, stop.quantity);
+                    le.minWidth = 86f;
+
+                    string shortName = ShortenMerchantName(stop.merchantName);
+                    string line2 = isLate ? $"晚 {stop.lateMinutes:F0}分" : "准时送达";
+                    var lbl = CreateLabel(block, "Txt",
+                        $"{shortName}  {MerchantOrderConfig.FormatClock(stop.arrivalMin)}\n{line2}",
+                        Vector2.zero, Vector2.one, new Vector2(6f, 2f), new Vector2(-6f, -2f),
+                        boldFont, 13, Color.white, TextAnchor.MiddleCenter);
+                    lbl.lineSpacing = 1.1f;
+                }
+            }
+
+            if (totalStops == 0)
+            {
+                var empty = CreatePanel(container, "Empty", OrchardDispatchPalette.TrackBg, 8, null);
+                CreateLabel(empty, "Txt", "暂无已发车订单", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero,
+                    regularFont, 13, OrchardDispatchPalette.InkMuted, TextAnchor.MiddleCenter);
+            }
+
+            if (summaryText)
+            {
+                bool allOk = totalStops > 0 && onTimeStops == totalStops;
+                summaryText.color = allOk ? OrchardDispatchPalette.GreenPrimary : OrchardDispatchPalette.DangerRed;
+                summaryText.text = $"准时 {onTimeStops}/{totalStops} · 晚点 {eval.totalLateMinutes:F0}m";
+            }
+        }
+
+        private static string ShortenMerchantName(string fullName)
+        {
+            if (string.IsNullOrEmpty(fullName)) return "";
+            if (fullName.Contains("西园")) return "西园礼盒";
+            if (fullName.Contains("东湖")) return "东湖商超";
+            if (fullName.Contains("北街")) return "北街集市";
+            if (fullName.Contains("南苑")) return "南苑加工";
+            return fullName.Length > 4 ? fullName.Substring(0, 4) : fullName;
         }
 
         private void ShowToast(string msg, float duration = 3.5f)
