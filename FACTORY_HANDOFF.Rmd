@@ -1,0 +1,51 @@
+---
+title: "智能分选中心 | Unity 分件导入与定位"
+output: github_document
+lang: zh-CN
+---
+
+## 给接手的 AI 和开发同学
+
+按普通 Markdown 阅读即可，无需安装 R。使用仓库根目录下的 `Factory/`。任务限于工厂美术资源。先检查目标工程的版本、渲染管线、已有资产和团队场景命名。保留已有序章、果园、脚本、包依赖、构建列表和管理器。校赛要求参赛学生自主导入、摆放、配置、实现交互并调试。AI 可解释字段和定位报错。
+
+## 最短导入路径
+
+1. 在项目分支或副本中保存工作。仓库的 `ProjectSettings/ProjectVersion.txt` 指向 Unity **6000.3.25f1**。下载 [ZiguiFactory.unitypackage](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)，文件大小 54,422,642 字节。若已克隆仓库，直接使用 `Factory/Unity/` 中的文件。
+2. Unity 选择 **Assets → Import Package → Custom Package…**。首次导入保留全部选项，已有 `Assets/ZiguiFactory/` 时先比对同路径修改。导入后从 Project 面板打开该目录。包内是独立 FBX 和贴图，导入后 Hierarchy 不会自动出现厂房。
+3. [总装 Blender 源文件](Factory/Source/Citrus.blend) 用 Blender 4.5 LTS 查看。顶栏场景菜单可切换完整厂房、揭顶轴测和俯视平面。70 个图像数据块已内嵌。源文件、CSV、预览图都在包外，保留在 Unity 的 Assets 目录外，避免重复导入。
+4. 确认 **Project Settings → Graphics** 及当前 **Quality** 等级实际使用的管线。包按 Built-in 的 Standard 检查。仓库声明了 URP 依赖，实际启用情况以目标项目设置为准。
+
+## 资源分布
+
+| 导入后的子目录 | FBX 数量 | 主要内容 |
+|---|---:|---|
+| 01_Architecture | 27 | ARC，正面三段、光伏、顶棚、墙体、地坪、观察廊 |
+| 02_Hall | 25 | HALL，前台、橙树、楼梯、夹层、玻璃、工位与门 |
+| 03_Sorting | 10 | SORT，四通道果杯、暗箱、称重、分流、抽检臂、果实 |
+| 04_Washing | 13 | WET，收货、缓放、清洗、干燥、提升、转弯及周转筐 |
+| 05_Packing | 22 | PACK，三支线、封箱、检重、码垛、冷库和货车 |
+| 06_Site | 12 | SITE，铺装、导向线、橙枝、花池、江面远景 |
+
+完整文件名和 Unity 实测尺寸见 [Inventory.csv](Factory/Data/Inventory.csv)。每行对应一个 FBX。宽、高、深和中心是默认导入状态下合并 MeshRenderer 包围盒的读数。中心字段仅供检查，摆放用下表的根节点位置。贴图在对应分组的 `Textures/` 下，保留 Unity 生成的 .meta 和目录结构。
+
+## 先核对一个分流件
+
+- [Placement.csv](Factory/Data/Placement.csv) 有 775 个实例参考位置，对应 103 种分件。大厅采用分件交付表，其余按展示样机的实例记录整理。仓储货架 K6、蒸发器 K7、边石 G06、停车地坪 G08、江景 G09 是额外备选件。样机中的灯光、远景面、标线和部分装饰由 Blender 补充。
+- [Fruit.csv](Factory/Data/Fruit.csv) 另列 1,489 个静态果实位置，共用 `SORT_F1_Navel_v01.fbx`。这张表仅用于显示密度参考。先用少量果实验证，再评估实例化或对象池。与果园中的可采摘果实 ID 无对应关系。
+- 坐标为米，厂房约 48 × 32 米，西南地面为原点，X 向东，Y 向上，Z 向北。入口朝南。建议使用单位缩放的独立工厂根节点，表中均为相对它的局部变换。外场 Z 可以为负。
+- 用 `fbx` 文件名在 Inventory 查路径，实例以 `id` 区分。为每个需要定位的实例使用空父节点，FBX 子物体保留默认导入变换。父节点 Position 填 `x_m, y_m, z_m`，Rotation 按 Unity Inspector 的 X、Y、Z 顺序填 `unity_tilt_x_deg, unity_yaw_deg, 0`，Scale 填 `scale_x, scale_y, scale_z`。表中角度已包含 FBX 朝向修正，勿再次翻转或叠加 180°。导入器改过 Bake Axis Conversion 时先复核下例。
+- 测试件 `SORT_Q4_Diverter_v01.fbx` 在默认导入方向下，Outlet_A、B、C 的局部 X 分别为 3.25、0.25、−2.75，局部 Y 均为 0.9，Z 均为 −0.9。按表设父节点位置 (17.25, 0, 7.5)、Y 旋转 180°、单位缩放后，三个出口应在工厂坐标 **(14, 0.9, 8.4)、(17, 0.9, 8.4)、(20, 0.9, 8.4)**。对应三个 A1 软接支线。若朝向错误，先检查是否重复修正轴向。
+- 按 [俯视图](Factory/Docs/A07.png) 核对物流。西北收货沿西侧向南清洗，转向东进入四道检测，称重后向北分三支装箱，再汇入封箱、检重、码垛，东侧为冷藏与发货。室内门扇的表值为闭合位置，平移方向见 note。
+
+## 材质与现场检查
+
+- 画面变粉时先检查管线。URP 下先在副本中提取工厂 FBX 内嵌材质并重映射，只转换本组材质。常规表面使用 URP/Lit，保留底色、Base Map、金属度和透明度。玻璃使用 Transparent。不要覆盖整个项目的管线或批量改果园材质。
+- 订单和经营分析共用 V6 桌椅。保留订单台原屏幕，仅为经营分析台复制左右屏材质，将两张 `HALL_V7_Screen*_v01.png` 对应替换。仅有示意数据。三张文件名含 Normal 的贴图已按 Normal Map 导入，若材质未带出法线，分别检查橙皮、橙枝果皮和广场铺装。
+- 主动检查前台与观察窗视线、楼梯通行、地面和车道碰撞、透明排序及帧率。右侧车辆和机械臂为静态模型。本包不含业务脚本、动画、Unity 场景、游戏预制体或完整碰撞配置。灯光和材质表现以目标项目为准。
+- [正面参考](Factory/Docs/A01.png) · [揭顶轴测](Factory/Docs/A04.png) · [四道分选与包装](Factory/Docs/A10.png)。均由 Blender 实渲。
+
+## 交付验证
+
+Unity 6000.3.25f1 无图形模式，在独立干净工程导入资源包并关闭重开。109 个 FBX、30 张 PNG。逐个实例化检查 MeshFilter 和材质、着色器引用，缺失数为 0。导入前后两次资产清单及材质主贴图绑定记录一致。已核对分流口坐标，未逐件验收整厂摆放、URP 实机画面、交互和性能。
+
+资源包 SHA-256 为 `dc11907ae9f515ba4c32069dd3fc9741d7dbd9dabeed60c0d3ca74a24948b536`。
