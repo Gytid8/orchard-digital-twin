@@ -4,13 +4,17 @@ output: github_document
 lang: zh-CN
 ---
 
+## 第二关装车发运
+
+主工程组装发运镜头请先看[独立发运包与组装说明](Factory/Dispatch/README.md)。其中包括封箱、码垛、装车和发车动画。下面的六组整厂分件可另行用于搭建车间。
+
 ## 给接手的 AI 和开发同学
 
 按普通 Markdown 阅读即可，无需安装 R。使用仓库根目录下的 `Factory/`。任务限于工厂美术资源。先检查目标工程的版本、渲染管线、已有资产和团队场景命名。保留已有序章、果园、脚本、包依赖、构建列表和管理器。校赛要求参赛学生自主导入、摆放、配置、实现交互并调试。AI 可解释字段和定位报错。
 
-## 最短导入路径
+## 整厂静态分件导入
 
-1. 在项目分支或副本中保存工作。仓库的 `ProjectSettings/ProjectVersion.txt` 指向 Unity **6000.3.25f1**。下载 [ZiguiFactory.unitypackage](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)，文件大小 54,422,642 字节。若已克隆仓库，直接使用 `Factory/Unity/` 中的文件。
+1. 在项目分支或副本中保存工作。以下整厂静态分件用 Unity **6000.3.25f1** 验证。主工程已切换到 Unity 2022.3，单独使用发运镜头时请选择上方的 2022 版。下载 [ZiguiFactory.unitypackage](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)，文件大小 54,422,642 字节。若已克隆仓库，直接使用 `Factory/Unity/` 中的文件。
 2. Unity 选择 **Assets → Import Package → Custom Package…**。首次导入保留全部选项，已有 `Assets/ZiguiFactory/` 时先比对同路径修改。导入后从 Project 面板打开该目录。包内是独立 FBX 和贴图，导入后 Hierarchy 不会自动出现厂房。
 3. [总装 Blender 源文件](Factory/Source/Citrus.blend) 用 Blender 4.5 LTS 查看。顶栏场景菜单可切换完整厂房、揭顶轴测和俯视平面。70 个图像数据块已内嵌。源文件、CSV、预览图都在包外，保留在 Unity 的 Assets 目录外，避免重复导入。
 4. 确认 **Project Settings → Graphics** 及当前 **Quality** 等级实际使用的管线。包按 Built-in 的 Standard 检查。仓库声明了 URP 依赖，实际启用情况以目标项目设置为准。

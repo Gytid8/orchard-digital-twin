@@ -18,6 +18,18 @@
   * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryArrowPrev/Next.png`、`StoryShot1~3.mp4/.jpg` 等）
   * 果园坐标数据：`Assets/StreamingAssets/OrchardData/`（`Trees.csv`、`Fruit.csv`）
 
+## 第二关 · 封箱、装车与发车
+
+**[下载主工程用的 Unity 2022.3 包](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Dispatch/CitrusDispatch-2022.unitypackage)**　·　[组装与订单按钮接入](Factory/Dispatch/README.md)　·　[29 秒实机录像](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Dispatch/CitrusDispatch.mp4)
+
+导入后选择 **Tools → Citrus Dispatch → Preview Once**，可以单独预览发运镜头。停止后，普通 Play 仍从序章启动。整段演示已包含模型、动画脚本、相机和灯光，无需另下整厂分件。接入关卡时使用 `DispatchLine.prefab`，由订单界面触发播放。
+
+<details><summary>查看装车画面</summary>
+
+![发运镜头中的封箱线、升降搬运车与货车](Factory/Dispatch/Preview.jpg)
+
+</details>
+
 ## 智能分选中心 · Unity 分件
 
 **[下载工厂 Unity 包（约 52 MiB）](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)**　·　[工厂 AI 交接说明 Rmd](FACTORY_HANDOFF.Rmd)　·　[总装 Blender](Factory/Source/Citrus.blend)　·　[俯视图](Factory/Docs/A07.png)　·　[分件定位表](Factory/Data/Placement.csv)
