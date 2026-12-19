@@ -1,0 +1,42 @@
+---
+title: "秭归果园 | Unity 与数字孪生接入说明"
+output: github_document
+---
+
+## 从哪里开始
+
+本文件按普通 Markdown 阅读即可，无需安装 R。任务范围是把现有果园接入同学的 Unity 项目。先查目标项目的 ProjectVersion.txt、Packages/manifest.json、渲染管线和已有脚本，保留已有场景、交互脚本和管理器。仓库自身为资源库，Unity 工程在使用方。
+
+- 推荐导入 `Orchard/Unity/ZiguiOrchard.unitypackage`。包已含模型、贴图、材质、碰撞体和示例。路径均从仓库根目录起算。
+- Unity 导入后目录为 `Assets/ZiguiOrchard/`。先在 `Entrance.unity` 预览，业务场景只实例化一次 `ZiguiOrchard.prefab`。如果已有实例，优先复用。保持原始子节点变换，三个 FBX 子层已完成坐标轴修正。
+- 使用 Built-in 时直接预览。URP 项目加载完成后执行 `Tools/Zigui Orchard/Use URP materials`。菜单脚本位于包内 Editor/ZiguiMaterials.cs，保留文件夹名称以便查找材质。不要为导入果园而替换项目全局渲染管线。HDRP 需要项目侧自行适配。
+- 仓库另提供独立 FBX 供美术调整。直接使用时按 Trees.csv 核对 T01 朝向，原始 FBX 导入后若水平坐标 X、Z 同时取反，把三个模型放在同一父节点并绕 Unity Y 轴转 180°。地面绑定 Ground.png，远山绑定 09.png，用 Unlit 和 Mirror。使用打包的 prefab 无需再旋转或绑定。
+- `Orchard/Source/Zigui_Entrance.blend` 为完整美术源文件，Blender 4.5 LTS，入口相机 01_entry，贴图已内嵌。美术预览见 Orchard/Docs/Entry.png。Unity 版使用共享网格和简化植被。不要把整个仓库复制到项目 Assets 中，避免重复导入。
+
+## 坐标及场景层级
+
+单位米。果园根的局部坐标 X 向东、Y 向上、Z 向北。西南角地形底面为原点，活动区 30 × 30 m。入口在南侧，小屋位于东北侧，江面位于西侧。相机参考位置 (14.02, 3.27, -6.08)，朝向目标 (15.28, 2.86, 17)，16:9 画面，垂直 FOV 约 36.85°。远景需要足够的远裁剪距离，示例为 350 m。
+
+- `Orchard/Data/Trees.csv` 有 90 行数据。T01–T60 为场内橙树，B01–B30 为外围景观树。位置是树干基点，yaw 单位为度。T01 约在 (19.88, 1.706, 8.086)。布置预制体后不要根据 CSV 再生成一份树。粉花树和入口外遮荫树不在编号内。
+- `Orchard/Data/Fruit.csv` 包含 939 行。tree 为所属树号，object 为完整果实节点名，stemX/Y/Z 是果梗坐标。以完整 object 名作为唯一键，避免从名称推断归属。并非每棵树都有独立果实。装饰果实已合并到网格中，不能单独采摘。前景有 29 颗按构图放大的橙子，视觉标定请使用实际模型包围盒。
+- CSV 在仓库 Data 目录，包内节点可直接枚举。若运行时需要读表，再将两张 CSV 放入项目现有的数据加载目录，以 TextAsset 引用。浮点数使用 InvariantCulture。根节点位置、旋转或缩放变化后用 root.TransformPoint(local) 得到世界坐标。
+- `height513_LE.raw` 为 513 × 513 小端无符号 16 位，先南后北，X 最快。地面米数 = 样本 × 4 / 65535。主地形已有碰撞网格，另建 Terrain 时应避免重复地面。原 road.png 仅表示旧主支路，新增小径在 Ground.png 和 Blender 顶点属性中。
+
+## 接入采摘
+
+在预制体外层建立业务组件，或创建 prefab variant。对果实按完整名称建立字典，区分未采摘、已预订、已采摘等业务状态。SphereCollider 已存在，按项目需要设置层或触发器。果梗原点用于挂接，果心可从碰撞体获得。以下片段仅演示索引和读取位置，需在项目组件中使用。
+
+```csharp
+var fruits = orchardRoot.GetComponentsInChildren<UnityEngine.SphereCollider>(true)
+    .Where(c => c.name.StartsWith("Pick_", System.StringComparison.Ordinal))
+    .ToDictionary(c => c.name, c => c, System.StringComparer.Ordinal);
+var first = fruits["Pick_T01_Orange_01"];
+var centerWorld = first.transform.TransformPoint(first.center);
+var stemWorld = first.transform.position;
+```
+
+上述示例需要 using System.Linq。识别和订单模块由项目实现。采摘成功后仅隐藏对应果实节点或更新实例状态，保留共享网格与材质。远景和细草较多，先用 Profiler 测量，再决定按距离隐藏哪些非交互对象。
+
+## 验收记录
+
+Unity 2022.3.62f2c1，Built-in 管线，新建独立工程批量导入后重新打开 Entrance.unity。检查到 90 个树位、939 个果实名及对应球形碰撞体、1 个主要地面网格碰撞体。位置表与预制体差异均小于 0.001 m。2,740 个 MeshRenderer 引用 588 个不同网格，地表和远山贴图均已绑定。验证采用无图形模式，未验收实际帧率、URP、HDRP 或业务交互。
