@@ -1,63 +1,38 @@
-# 金橙智农 · 果园第一关
+# 金橙智农 · 两关联动 Demo
 
-**[下载 Windows 试玩版](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/unity6/level01-win64.zip)**　·　**[下载 Unity 6 工程](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/unity6/level01-citrus-tasks.zip)**　·　**[图文操作与开发说明](Docs/Level01/README.md)**
+[下载 Windows 试玩版](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/demo/orchard-two-level-win64.zip)　·　[下载 Unity 6 完整工程](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/unity6/orchard-two-level-demo.zip)
 
-![第一关实测](Docs/Level01/Screens/01.jpg)
+解压整个试玩包，双击 `OrchardDemo.exe`。首次演示可跳过前情提要。第一关结算后点击 **前往第二关**，第二关可保留示例排单直接试运行。完成任务后可以返回首页。
 
-已有 Unity 工程只想导入关卡，请看 [Unity 资源包与导入方法](Delivery/README.md)。
+![统筹优化实机界面](Docs/Demo/5.png)
 
-## 怎么开始
+## 从果园到配送
 
-1. 试玩版请解压整个 ZIP，双击 `Orchard.exe`。同目录的 `Orchard_Data`、DLL 等必须一起保留。
-2. 开发版请用 **Unity 6000.3.25f1** 打开工程根目录，双击 [PrologueScene](Assets/Scenes/PrologueScene.unity) 后点 Play。只调试第一关可直接打开 [OrchardLevel01](Assets/OrchardGame/06_GameManager/Scenes/OrchardLevel01.unity)。
-3. 依次完成选树、两轮标注、五篮分类、AI 模拟、自动分选和收入结算。每一步先读任务卡再点绿色按钮，左上角小卡可回看。AI 使用答案回放，价格与分级供教学演示。
+1. 选中 T01 号橙树。两张图各标 10 颗，逐张确认。把橙子分到五个果篮，放错后重试。看完 AI 检测模拟和自动分选，进入[第一关结算](Docs/Demo/first-result.png)。
+2. 点击 **前往第二关**。在[装箱交接](Docs/Demo/1.png)核对“第一关入库”和可配送数量。每一步有独立的[橙枝任务卡](Docs/Demo/task.png)，可从左上角回看。
+3. [配送订单](Docs/Demo/2.png)展示收货等级、单价和收货时间窗。08:00 两车从仓库出发，每笔订单由一辆车负责，一辆车可连续送多站。
+4. [手动排单](Docs/Demo/3.png)中点“配果”调数量，点车号换车，拖商户插画或用箭头调序。未配货的商户会跳过。车辆超载时要先减量或换车。试试把 A 级果留给礼盒坊，再对比净收益。模拟碰伤会改变本批库存。
+5. **发车试跑** 串起[抓箱](Docs/Demo/film1.png)、[装车](Docs/Demo/film19.png)和[驶离](Docs/Demo/film29.png)。可暂停、加速和查看[配送地图](Docs/Demo/map.png)。3D 展示一个 29 秒装车周期，默认 1.5 倍速。两车的预计到站时间由路线分别计算。
+6. **智能调度** 比较同一批库存下的两套方案。时间轴包含行车、等候、卸货和返仓。可回放推荐方案或直接看[配送结算](Docs/Demo/6.png)。点击“重新排单”保留本批货，完成任务后可回到首页。
 
-[查看 7 张任务卡及计分规则](Docs/Level01/README.md)　·　[验证范围与测试脚本](Docs/Level01/TESTING.md)
+## 为什么有 320 枚可配送
 
-本分支保留 Unity 6 工程。请独立打开，不要把主线的项目设置直接覆盖到这里。旧的 `Entrance.unity` 只用于检查模型和采摘索引。下方是原有工程的素材参考，完整游戏入口以上方说明为准。
+采用第二关现有的抽样换算规则，每颗样果代表 20 枚。按第一关最终分级入库，首次分错记录用于评价，纠正后不重复扣减库存。
 
-## 智能分选中心 · Unity 分件
+| 第一关 | 第二关 | T01 实测入库 |
+|---|---|---:|
+| 特级 4 颗 | A 精品 | 80 |
+| 一级 4 颗、二级 4 颗 | B 普通 | 160 |
+| 加工 4 颗 | C 加工 | 80 |
+| 不合格 4 颗 | D 剔除 | 80 |
 
-**[下载工厂 Unity 包（约 52 MiB）](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Factory/Unity/ZiguiFactory.unitypackage)**　·　[工厂 AI 交接说明 Rmd](FACTORY_HANDOFF.Rmd)　·　[总装 Blender](Factory/Source/Citrus.blend)　·　[俯视图](Factory/Docs/A07.png)　·　[分件定位表](Factory/Data/Placement.csv)
+第一关是样果收入，第二关是放大批次的配送净收益，两个数值分别展示。第一关 AI 检测按样例答案回放。第二关使用仓库的 `OrchardJointOptimizer` 联合计算配果、车辆与站序。净收益等于销售收入减去分拣包装费、发车费、里程费和迟到罚金。示例价格与时长用于教学。
 
-使用 Unity 6000.3.25f1 验证。通过 **Assets → Import Package → Custom Package…** 导入，打开 `Assets/ZiguiFactory/` 查看六组资源。包内有 109 个 FBX 和 30 张贴图，导入后由同学在自己的场景里摆放。使用 URP 时请先阅读工厂 Rmd 的材质说明。
+## Unity 开发与验证
 
-<details><summary>查看分选中心总装效果和内部布局</summary>
-
-![分选中心正立面，Blender 渲染](Factory/Docs/A01.png)
-![分选中心揭顶轴测，Blender 渲染](Factory/Docs/A04.png)
-
-</details>
-
-## 秭归果园 · Unity 接入
-
-**[下载完整 Unity 包（约 53 MB）](https://github.com/Gytid8/orchard-digital-twin/raw/refs/heads/main/Orchard/Unity/ZiguiOrchard.unitypackage)**　·　[给 AI 的接入说明](AI_HANDOFF.Rmd)　·　[树号及地形图](Orchard/Docs/Plan.png)
-
-已有 Unity 项目的同学只需下载上面的包，无需安装 Blender 或下载整个仓库。打包版本为 Unity 2022.3.62f2c1，默认使用 Built-in 渲染管线。
-
-1. 在 Unity 里保存当前场景，选择 **Assets → Import Package → Custom Package…**，选中下载的文件，保留全部勾选并导入。
-2. 等待编译完成，打开 `Assets/ZiguiOrchard/Entrance.unity` 预览。使用 URP 时在 **Tools → Zigui Orchard → Use URP materials** 切换果园材质。可用同菜单的 **Use Built-in materials** 切回。菜单只处理本包 Materials 目录，切换前先保存手工调整。HDRP 需另配材质。
-3. 回到自己的场景，将 `Assets/ZiguiOrchard/ZiguiOrchard.prefab` 拖到层级面板。保持根节点位置和旋转为零、缩放为一，即可与坐标表对应。项目自己的相机和灯光可以继续用。
-
-包内含 3 个 FBX、地面与远山贴图、70 个材质、果园预制体、示例场景和材质切换工具。使用预制体时无需再拖入 FBX。若同名目录下已有修改，请先提交或备份。
-
-## 开发交接
-
-| 内容 | 入口 | 用途 |
-|---|---|---|
-| 场地及建筑 | [Site.fbx](Orchard/FBX/Site.fbx) | 主地形、房屋、石墙、围栏、道具、江景等 |
-| 橙树 | [Citrus.fbx](Orchard/FBX/Citrus.fbx) | 场内 60 棵、场外 30 棵、独立果实 |
-| 周边植被 | [Landscape.fbx](Orchard/FBX/Landscape.fbx) | 边坡、灌木、草花和遮荫植被 |
-| 数据 | [树位](Orchard/Data/Trees.csv) · [果梗坐标](Orchard/Data/Fruit.csv) | 90 个树根节点和 939 个可寻址果实节点 |
-| 美术源文件 | [Blender 4.5 LTS](Orchard/Source/Zigui_Entrance.blend) · [贴图](Orchard/Textures/) | 继续精修或重新导出 |
-| 离线地形 | [高度数据](Orchard/Data/height513_LE.raw) | 需要单独构建 Terrain 时再使用 |
-
-主地形有 MeshCollider，939 个 `Pick_` 节点有 SphereCollider，果梗处为对象原点。其余成批果实仅用于显示。此包提供美术资产与基础碰撞，采摘脚本、视觉识别、订单调度、全场碰撞和性能优化由项目侧接入。
-
-## 入口美术参考
-
-下图是 Blender 渲染。Unity 版复用网格、简化树干与部分植被，并将程序材质转换为可绑定的基础材质，光影和细节会有差异。
-
-![果园入口](Orchard/Docs/Entry.png)
-
+- 基于第一关 `73c284e` 和主线第二关 `4c90d94`，使用 **Unity 6000.3.25f1**。打开项目根目录，双击 `Assets/Scenes/PrologueScene.unity` 后点 Play。直接打开 `Level2_OrderDispatch.unity` 将使用交接接口读取的批次或默认演示库存，默认可配送 330 枚。
+- [第一关入口](Assets/OrchardGame/06_GameManager/Runtime/OrchardLevel.cs) 的 `DispatchBatch` 负责转级并调用 [交接接口](Assets/Scripts/OrderDispatch/OrchardLevelHandoff.cs)。第二关[页面](Assets/Scripts/OrderDispatch/DispatchBook.cs)、[布局](Assets/Scripts/OrderDispatch/DispatchBookView.cs)和[运镜](Assets/Scripts/OrderDispatch/DispatchCamera.cs)与原算法分开。场景已恢复仓库、发运预制体及材质引用。关闭 `followDispatchCamera` 可使用固定机位。
+- 从菜单 **金橙智农 → 两关演示 → 构建 Windows x64** 生成 `Builds/Windows/OrchardDemo.exe`。如需迁移，可用同一菜单导出完整资源包。仓库 `Delivery` 目录中的两个旧包仅对应第一关。
+- Unity Play Mode 已从首页跑到两关结算并返回首页。自动检查含错误分类重试、任务卡暂停、库存传递、拖动调序、超载拦截、推荐回放与碰伤重排。初始示例排单净收益 601.83 元，推荐方案 921.15 元，准时订单从 2 单升至 4 单。重新分配或模拟碰伤会改变结果。
+- Unity 6 批处理重载时记录过一次 `UnityEditor.Search.SearchDatabase` 索引异常，关卡测试继续完成。自动点击截图里的操作用时仅供流程验证。
 

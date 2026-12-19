@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using JinChengZhiNong.Dispatch;
 using JinChengZhiNong.Orchard.Shared;
 using JinChengZhiNong.Orchard.UI;
 using UnityEngine;
@@ -95,9 +96,9 @@ namespace JinChengZhiNong.Orchard.Flow
             Current = page;
             string action = page switch {
                 Page.Annotation => "确认本图", Page.Classification => "确认分类",
-                Page.Settlement => "再来一局", _ => ""
+                Page.Settlement => "前往第二关", _ => ""
             };
-            session.slots = ui.Open(page, action, page == Page.Annotation ? "撤销" : "");
+            session.slots = ui.Open(page, action, page == Page.Annotation ? "撤销" : page == Page.Settlement ? "重玩第一关" : "");
             Slots.primary.interactable = false;
             Slots.secondary.interactable = false;
             var round = rounds[PhotoIndex];
@@ -261,10 +262,28 @@ namespace JinChengZhiNong.Orchard.Flow
             }
             Slots.setTitle("同批橙子    /    人工与 AI 模拟");
             ui.Label(Slots.body,"Pricing","演示单价（元 / 颗）   "+string.Join("     ",Grades.Select((g,i)=>$"{g} {Mathf.Max(0,priceFen[i])/100m:F2}")),
-                90,777,1740,78,28,Cream,TextAnchor.MiddleCenter);
+                116,777,1310,78,26,Cream,TextAnchor.MiddleCenter);
             ui.Label(Slots.body,"Note","按最终分级计价，改正后收入相同。AI 按答案模拟，用时为扫描回放时长。",180,890,1250,71,26,Cream);
             Slots.primary.interactable = true;
-            Slots.primary.onClick.AddListener(Restart);
+            Slots.secondary.interactable = true;
+            Slots.secondary.onClick.AddListener(Restart);
+            Slots.primary.onClick.AddListener(DispatchBatch);
+        }
+
+        void DispatchBatch()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(OrchardLevelHandoff.DefaultLevel2SceneName))
+            {
+                Slots.setHint("请先将第二关场景加入构建列表。");
+                return;
+            }
+            Slots.primary.interactable = Slots.secondary.interactable = false;
+            // The dispatch model combines both retail grades into B. One sample represents 20 fruit.
+            OrchardLevelHandoff.SubmitSampledPickingResult(
+                counts[0], counts[1] + counts[2], counts[3], counts[4],
+                scaleFactor: 20, humanMisclassifiedSamples: batch.Length - correct,
+                humanTimeSec: ManualSeconds, aiTimeSec: playbackTime,
+                humanRevenue: income / 100f, aiRevenue: income / 100f, loadLevel2Scene: true);
         }
     }
 }

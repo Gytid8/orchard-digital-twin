@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/ZiguiOrchard/Entrance.unity
     guid: 95989f2ab6dc804409858d9f9d609982
+  - enabled: 1
+    path: Assets/Scenes/Level2_OrderDispatch.unity
+    guid: f479aa76c39ca7044b63e6af41af11d7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
