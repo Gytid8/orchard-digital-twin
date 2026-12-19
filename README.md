@@ -1,19 +1,18 @@
-# orchard-digital-twin
+# 金橙智农 · 果园第一关
 
-**金橙智农** —— 融合AI视觉采摘与智能订单调度的果园数字孪生系统
+**[下载 Windows 试玩版](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/unity6/level01-win64.zip)**　·　**[下载 Unity 6 工程](https://github.com/Gytid8/orchard-digital-twin/archive/refs/heads/unity6/level01-citrus-tasks.zip)**　·　**[图文操作与开发说明](Docs/Level01/README.md)**
 
-## 金橙智农 · Unity 一体化工程（启动首页 → 前情提要 → 秭归果园 3D 实景）
+![第一关实测](Docs/Level01/Screens/01.jpg)
 
-本仓库根目录已整合为完整 Unity 工程（`Unity 6000.3.25f1`，同时兼容 `2022.3.x`，内置离线 `com.coplaydev.unity-mcp` 插件），队友拉取后可直接用 Unity Hub 打开根目录运行：
+## 怎么开始
 
-* **一键体验链路（Build Settings 已配好）**：
-  1. **启动首页**：`Assets/Scenes/PrologueScene.unity` 自动加载 Codex 制作的「金橙智农」启动封面（`StartScreen.png`），悬停发光点击 **「进入体验 →」**（或按 `Enter`/`Space`）平滑淡入前情提要。
-  2. **三幕嵌入视频前情提要**：由 [OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs) 驱动，支持三幕 H.264 视频循环播放、圆角遮罩、首帧防闪烁、键盘 `←`/`→`/`Space`/`Esc` 快捷键，点击「跳过剧情 »」或第三幕「开启第一关 »」平滑切换至果园 3D 场景。
-  3. **秭归果园 3D 实景**：已无损解包 `Orchard/Unity/ZiguiOrchard.unitypackage` 至 `Assets/ZiguiOrchard/`（完整保留原始 GUID 与 `Entrance.unity`、`ZiguiOrchard.prefab`、70 个材质及 `ZiguiMaterials.cs`）；进入 `Entrance.unity` 时 [ZiguiOrchardRuntimeBridge.cs](Assets/Scripts/Orchard/ZiguiOrchardRuntimeBridge.cs) 自动索引 90 棵橙树与 939 颗可采摘 `Pick_*` 果实，支持左键测试采摘与一键返回首页。
-* **URP 材质提示**：若工程运行在 URP 下看到果园材质偏粉，打开 Unity 顶部菜单 **`Tools → Zigui Orchard → Use URP materials`** 即可一键切换；顶部 **`金橙智农`** 菜单也提供一键切场景与全量资源校验。
-* **核心数据与多媒体路径**：
-  * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryShot1~3.mp4/.jpg` 等）
-  * 果园坐标数据：`Assets/StreamingAssets/OrchardData/`（`Trees.csv`、`Fruit.csv`）
+1. 试玩版请解压整个 ZIP，双击 `Orchard.exe`。同目录的 `Orchard_Data`、DLL 等必须一起保留。
+2. 开发版请用 **Unity 6000.3.25f1** 打开工程根目录，双击 [PrologueScene](Assets/Scenes/PrologueScene.unity) 后点 Play。只调试第一关可直接打开 [OrchardLevel01](Assets/OrchardGame/06_GameManager/Scenes/OrchardLevel01.unity)。
+3. 依次完成选树、两轮标注、五篮分类、AI 模拟、自动分选和收入结算。每一步先读任务卡再点绿色按钮，左上角小卡可回看。AI 使用答案回放，价格与分级供教学演示。
+
+[查看 7 张任务卡及计分规则](Docs/Level01/README.md)　·　[验证范围与测试脚本](Docs/Level01/TESTING.md)
+
+本分支保留 Unity 6 工程。请独立打开，不要把主线的项目设置直接覆盖到这里。旧的 `Entrance.unity` 只用于检查模型和采摘索引。下方是原有工程的素材参考，完整游戏入口以上方说明为准。
 
 ## 智能分选中心 · Unity 分件
 
@@ -58,3 +57,4 @@
 下图是 Blender 渲染。Unity 版复用网格、简化树干与部分植被，并将程序材质转换为可绑定的基础材质，光影和细节会有差异。
 
 ![果园入口](Orchard/Docs/Entry.png)
+

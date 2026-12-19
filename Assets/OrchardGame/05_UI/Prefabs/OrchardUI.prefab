@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5820555037484397961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3637807365055400198}
+  - component: {fileID: 3301950958860101801}
+  m_Layer: 0
+  m_Name: OrchardUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3637807365055400198
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5820555037484397961}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3301950958860101801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5820555037484397961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5764c0186ca60f54c84043fa6d682965, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JinChengZhiNong.Orchard.UI.OrchardUI
+  bodyFont: {fileID: 12800000, guid: 46d802f6b5c231c44bf122e53e74929a, type: 3}
+  titleFont: {fileID: 12800000, guid: 51c8d80a8a832164b93744253a0fbc4f, type: 3}
+  round: {fileID: 21300000, guid: e91c10ac0e0a5c648840278c37cd9f5d, type: 3}
+  card: {fileID: 21300000, guid: 5185276c9e453cf478af3faac4b03f75, type: 3}
+  orange: {fileID: 21300000, guid: d95189a30688970449b3d09be1e8281b, type: 3}
+  basket: {fileID: 21300000, guid: bebb6ecda94af7e4cb0912974a460bc9, type: 3}
+  factory: {fileID: 21300000, guid: 56801658611055141a4529ecd3df073f, type: 3}

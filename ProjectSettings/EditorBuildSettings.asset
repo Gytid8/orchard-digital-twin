@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/PrologueScene.unity
     guid: b7e2d49f3a1c482091d5c6e4a3f28019
   - enabled: 1
+    path: Assets/OrchardGame/06_GameManager/Scenes/OrchardLevel01.unity
+    guid: 1c99e7921c3a1054b9859af507d8b823
+  - enabled: 1
     path: Assets/ZiguiOrchard/Entrance.unity
     guid: 95989f2ab6dc804409858d9f9d609982
   m_configObjects: {}

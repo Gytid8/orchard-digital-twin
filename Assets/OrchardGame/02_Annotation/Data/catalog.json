@@ -1,0 +1,1241 @@
+{
+  "rounds": [
+    {
+      "treeId": "T01",
+      "imageId": "T01_A",
+      "fruits": [
+        {
+          "fruitId": "Pick_T01_Orange_51",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.030625,
+          "y": 0.625,
+          "w": 0.093125,
+          "h": 0.133,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_52",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.151875,
+          "y": 0.172,
+          "w": 0.08125,
+          "h": 0.114,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_57",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.1925,
+          "y": 0.848,
+          "w": 0.075,
+          "h": 0.118,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_56",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.219375,
+          "y": 0.628,
+          "w": 0.085,
+          "h": 0.123,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_53",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.368125,
+          "y": 0.395,
+          "w": 0.07125,
+          "h": 0.103,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_63",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.54125,
+          "y": 0.312,
+          "w": 0.08625,
+          "h": 0.124,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_60",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.56,
+          "y": 0.091,
+          "w": 0.07375,
+          "h": 0.106,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_64",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.735,
+          "y": 0.482,
+          "w": 0.085625,
+          "h": 0.124,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_61",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.75375,
+          "y": 0.279,
+          "w": 0.079375,
+          "h": 0.122,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_62",
+          "treeId": "T01",
+          "imageId": "T01_A",
+          "x": 0.881875,
+          "y": 0.437,
+          "w": 0.079375,
+          "h": 0.114,
+          "grade": 0,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T01",
+      "imageId": "T01_B",
+      "fruits": [
+        {
+          "fruitId": "Pick_T01_Orange_21",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.030625,
+          "y": 0.124,
+          "w": 0.0875,
+          "h": 0.125,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_17",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.041875,
+          "y": 0.584,
+          "w": 0.0925,
+          "h": 0.135,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_16",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.095625,
+          "y": 0.776,
+          "w": 0.085,
+          "h": 0.126,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_26",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.241875,
+          "y": 0.579,
+          "w": 0.08125,
+          "h": 0.129,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_23",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.335625,
+          "y": 0.684,
+          "w": 0.08875,
+          "h": 0.131,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_27",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.353125,
+          "y": 0.333,
+          "w": 0.089375,
+          "h": 0.13,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_22",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.495625,
+          "y": 0.693,
+          "w": 0.098125,
+          "h": 0.145,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_34",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.7725,
+          "y": 0.252,
+          "w": 0.084375,
+          "h": 0.12,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_29",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.83125,
+          "y": 0.561,
+          "w": 0.09375,
+          "h": 0.134,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T01_Orange_31",
+          "treeId": "T01",
+          "imageId": "T01_B",
+          "x": 0.88375,
+          "y": 0.083,
+          "w": 0.079375,
+          "h": 0.121,
+          "grade": 2,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T02",
+      "imageId": "T02_A",
+      "fruits": [
+        {
+          "fruitId": "Pick_T02_T02_Orange_29",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.029375,
+          "y": 0.585,
+          "w": 0.079375,
+          "h": 0.114,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_31",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.15,
+          "y": 0.318,
+          "w": 0.074375,
+          "h": 0.108,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_33",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.24625,
+          "y": 0.498,
+          "w": 0.06875,
+          "h": 0.101,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_35",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.306875,
+          "y": 0.392,
+          "w": 0.07375,
+          "h": 0.108,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_32",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.3825,
+          "y": 0.576,
+          "w": 0.0775,
+          "h": 0.115,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_37",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.43625,
+          "y": 0.84,
+          "w": 0.07375,
+          "h": 0.113,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_40",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.553125,
+          "y": 0.326,
+          "w": 0.09,
+          "h": 0.132,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_36",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.64625,
+          "y": 0.745,
+          "w": 0.086875,
+          "h": 0.131,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_44",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.708125,
+          "y": 0.406,
+          "w": 0.0825,
+          "h": 0.12,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_46",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.74875,
+          "y": 0.108,
+          "w": 0.084375,
+          "h": 0.121,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_41",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.880625,
+          "y": 0.691,
+          "w": 0.07875,
+          "h": 0.116,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_45",
+          "treeId": "T02",
+          "imageId": "T02_A",
+          "x": 0.885625,
+          "y": 0.188,
+          "w": 0.08,
+          "h": 0.114,
+          "grade": 4,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T02",
+      "imageId": "T02_B",
+      "fruits": [
+        {
+          "fruitId": "Pick_T02_T02_Orange_04",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.08625,
+          "y": 0.678,
+          "w": 0.06125,
+          "h": 0.089,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_65",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.0975,
+          "y": 0.543,
+          "w": 0.07,
+          "h": 0.1,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_03",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.193125,
+          "y": 0.631,
+          "w": 0.073125,
+          "h": 0.108,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_02",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.343125,
+          "y": 0.855,
+          "w": 0.07,
+          "h": 0.105,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_05",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.369375,
+          "y": 0.615,
+          "w": 0.068125,
+          "h": 0.101,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_01",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.4825,
+          "y": 0.646,
+          "w": 0.060625,
+          "h": 0.089,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_09",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.618125,
+          "y": 0.441,
+          "w": 0.068125,
+          "h": 0.099,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_08",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.6825,
+          "y": 0.719,
+          "w": 0.064375,
+          "h": 0.094,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_10",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.725625,
+          "y": 0.393,
+          "w": 0.05625,
+          "h": 0.082,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_13",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.8125,
+          "y": 0.399,
+          "w": 0.06375,
+          "h": 0.093,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_15",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.89875,
+          "y": 0.08,
+          "w": 0.066875,
+          "h": 0.095,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T02_T02_Orange_14",
+          "treeId": "T02",
+          "imageId": "T02_B",
+          "x": 0.909375,
+          "y": 0.617,
+          "w": 0.066875,
+          "h": 0.097,
+          "grade": 1,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T03",
+      "imageId": "T03_A",
+      "fruits": [
+        {
+          "fruitId": "Pick_T03_T03_Orange_21",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.094375,
+          "y": 0.085,
+          "w": 0.080625,
+          "h": 0.103,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_17",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.1075,
+          "y": 0.511,
+          "w": 0.09125,
+          "h": 0.116,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_16",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.111875,
+          "y": 0.689,
+          "w": 0.084375,
+          "h": 0.108,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_23",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.215625,
+          "y": 0.647,
+          "w": 0.083125,
+          "h": 0.111,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_27",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.288125,
+          "y": 0.378,
+          "w": 0.0825,
+          "h": 0.106,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_22",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.349375,
+          "y": 0.77,
+          "w": 0.10125,
+          "h": 0.135,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_28",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.39875,
+          "y": 0.402,
+          "w": 0.0925,
+          "h": 0.119,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_30",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.601875,
+          "y": 0.312,
+          "w": 0.09875,
+          "h": 0.128,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_29",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.715625,
+          "y": 0.813,
+          "w": 0.11,
+          "h": 0.149,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_31",
+          "treeId": "T03",
+          "imageId": "T03_A",
+          "x": 0.846875,
+          "y": 0.326,
+          "w": 0.095625,
+          "h": 0.131,
+          "grade": 2,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T03",
+      "imageId": "T03_B",
+      "fruits": [
+        {
+          "fruitId": "Pick_T03_T03_Orange_57",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.0425,
+          "y": 0.638,
+          "w": 0.100625,
+          "h": 0.13,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_56",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.044375,
+          "y": 0.408,
+          "w": 0.10875,
+          "h": 0.143,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_50",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.104375,
+          "y": 0.089,
+          "w": 0.09125,
+          "h": 0.123,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_58",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.2275,
+          "y": 0.558,
+          "w": 0.101875,
+          "h": 0.135,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_59",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.2375,
+          "y": 0.786,
+          "w": 0.09125,
+          "h": 0.125,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_52",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.2475,
+          "y": 0.108,
+          "w": 0.08375,
+          "h": 0.12,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_53",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.358125,
+          "y": 0.416,
+          "w": 0.086875,
+          "h": 0.118,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_63",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.596875,
+          "y": 0.385,
+          "w": 0.105,
+          "h": 0.144,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_60",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.641875,
+          "y": 0.202,
+          "w": 0.088125,
+          "h": 0.121,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T03_T03_Orange_64",
+          "treeId": "T03",
+          "imageId": "T03_B",
+          "x": 0.811875,
+          "y": 0.503,
+          "w": 0.1025,
+          "h": 0.139,
+          "grade": 4,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T04",
+      "imageId": "T04_A",
+      "fruits": [
+        {
+          "fruitId": "Pick_T04_T04_Orange_03",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.025625,
+          "y": 0.177,
+          "w": 0.08,
+          "h": 0.102,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_02",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.070625,
+          "y": 0.569,
+          "w": 0.075625,
+          "h": 0.104,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_01",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.216875,
+          "y": 0.524,
+          "w": 0.075,
+          "h": 0.098,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_07",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.3225,
+          "y": 0.624,
+          "w": 0.073125,
+          "h": 0.097,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_09",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.360625,
+          "y": 0.457,
+          "w": 0.0875,
+          "h": 0.115,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_08",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.47375,
+          "y": 0.764,
+          "w": 0.079375,
+          "h": 0.109,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_13",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.6175,
+          "y": 0.53,
+          "w": 0.079375,
+          "h": 0.105,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_11",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.714375,
+          "y": 0.497,
+          "w": 0.0675,
+          "h": 0.092,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_12",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.76,
+          "y": 0.619,
+          "w": 0.079375,
+          "h": 0.107,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_14",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.76625,
+          "y": 0.784,
+          "w": 0.081875,
+          "h": 0.113,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_15",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.793125,
+          "y": 0.264,
+          "w": 0.081875,
+          "h": 0.108,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_18",
+          "treeId": "T04",
+          "imageId": "T04_A",
+          "x": 0.893125,
+          "y": 0.704,
+          "w": 0.0675,
+          "h": 0.092,
+          "grade": 1,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T04",
+      "imageId": "T04_B",
+      "fruits": [
+        {
+          "fruitId": "Pick_T04_T04_Orange_40",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.074375,
+          "y": 0.132,
+          "w": 0.081875,
+          "h": 0.105,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_39",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.110625,
+          "y": 0.499,
+          "w": 0.075,
+          "h": 0.099,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_36",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.195,
+          "y": 0.624,
+          "w": 0.07875,
+          "h": 0.105,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_44",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.219375,
+          "y": 0.28,
+          "w": 0.0725,
+          "h": 0.094,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_46",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.2675,
+          "y": 0.067,
+          "w": 0.073125,
+          "h": 0.095,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_38",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.285625,
+          "y": 0.724,
+          "w": 0.07375,
+          "h": 0.099,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_45",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.34,
+          "y": 0.209,
+          "w": 0.07,
+          "h": 0.091,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_41",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.443125,
+          "y": 0.788,
+          "w": 0.07625,
+          "h": 0.104,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_49",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.665,
+          "y": 0.839,
+          "w": 0.07625,
+          "h": 0.104,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T04_T04_Orange_48",
+          "treeId": "T04",
+          "imageId": "T04_B",
+          "x": 0.886875,
+          "y": 0.78,
+          "w": 0.074375,
+          "h": 0.1,
+          "grade": 0,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T05",
+      "imageId": "T05_A",
+      "fruits": [
+        {
+          "fruitId": "Pick_T05_T05_Orange_55",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.03375,
+          "y": 0.056,
+          "w": 0.076875,
+          "h": 0.11,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_51",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.16125,
+          "y": 0.581,
+          "w": 0.090625,
+          "h": 0.133,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_50",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.205,
+          "y": 0.238,
+          "w": 0.0825,
+          "h": 0.121,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_56",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.26125,
+          "y": 0.818,
+          "w": 0.088125,
+          "h": 0.131,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_52",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.33625,
+          "y": 0.205,
+          "w": 0.076875,
+          "h": 0.119,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_58",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.36875,
+          "y": 0.707,
+          "w": 0.081875,
+          "h": 0.129,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_53",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.485625,
+          "y": 0.579,
+          "w": 0.075625,
+          "h": 0.112,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_63",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.704375,
+          "y": 0.482,
+          "w": 0.0925,
+          "h": 0.137,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_60",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.745,
+          "y": 0.24,
+          "w": 0.08,
+          "h": 0.117,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_64",
+          "treeId": "T05",
+          "imageId": "T05_A",
+          "x": 0.883125,
+          "y": 0.495,
+          "w": 0.090625,
+          "h": 0.133,
+          "grade": 4,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "treeId": "T05",
+      "imageId": "T05_B",
+      "fruits": [
+        {
+          "fruitId": "Pick_T05_T05_Orange_11",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.065625,
+          "y": 0.475,
+          "w": 0.073125,
+          "h": 0.108,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_15",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.116875,
+          "y": 0.188,
+          "w": 0.09625,
+          "h": 0.132,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_12",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.148125,
+          "y": 0.69,
+          "w": 0.093125,
+          "h": 0.127,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_20",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.23875,
+          "y": 0.574,
+          "w": 0.094375,
+          "h": 0.129,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_18",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.250625,
+          "y": 0.848,
+          "w": 0.083125,
+          "h": 0.115,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_17",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.583125,
+          "y": 0.768,
+          "w": 0.09375,
+          "h": 0.132,
+          "grade": 4,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_21",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.59625,
+          "y": 0.323,
+          "w": 0.076875,
+          "h": 0.116,
+          "grade": 2,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_24",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.758125,
+          "y": 0.497,
+          "w": 0.07625,
+          "h": 0.105,
+          "grade": 0,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_26",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.77125,
+          "y": 0.689,
+          "w": 0.084375,
+          "h": 0.117,
+          "grade": 3,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_27",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.85125,
+          "y": 0.442,
+          "w": 0.08125,
+          "h": 0.112,
+          "grade": 1,
+          "variant": 0
+        },
+        {
+          "fruitId": "Pick_T05_T05_Orange_23",
+          "treeId": "T05",
+          "imageId": "T05_B",
+          "x": 0.8925,
+          "y": 0.753,
+          "w": 0.083125,
+          "h": 0.115,
+          "grade": 1,
+          "variant": 0
+        }
+      ]
+    }
+  ]
+}
