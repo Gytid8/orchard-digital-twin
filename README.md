@@ -2,17 +2,20 @@
 
 **金橙智农** —— 融合AI视觉采摘与智能订单调度的果园数字孪生系统
 
-## 金橙智农 · Unity 一体化工程（启动首页 → 前情提要 → 秭归果园 3D 实景）
+## 金橙智农 · Unity 一体化工程（打开即玩：启动首页 → 前情提要 → 秭归果园 3D 漫游）
 
-本仓库根目录已整合为完整 Unity 工程（`Unity 6000.3.25f1`，同时兼容 `2022.3.x`，内置离线 `com.coplaydev.unity-mcp` 插件），队友拉取后可直接用 Unity Hub 打开根目录运行：
+本仓库根目录即为完整的 Unity 工程（`Unity 2022.3.62f3` Built-in 管线，与秭归果园原始打包版本一致，内置离线 `com.coplaydev.unity-mcp` 插件）。拉取后直接用 Unity Hub 打开根目录，**无需任何手动菜单配置，直接点击顶部 Play（▶）即可完整运行**：
 
-* **一键体验链路（Build Settings 已配好）**：
-  1. **启动首页**：`Assets/Scenes/PrologueScene.unity` 自动加载 Codex 制作的「金橙智农」启动封面（`StartScreen.png`），悬停发光点击 **「进入体验 →」**（或按 `Enter`/`Space`）平滑淡入前情提要。
-  2. **三幕嵌入视频前情提要**：由 [OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs) 驱动，支持三幕 H.264 视频循环播放、圆角遮罩、首帧防闪烁、键盘 `←`/`→`/`Space`/`Esc` 快捷键，点击「跳过剧情 »」或第三幕「开启第一关 »」平滑切换至果园 3D 场景。
-  3. **秭归果园 3D 实景**：已无损解包 `Orchard/Unity/ZiguiOrchard.unitypackage` 至 `Assets/ZiguiOrchard/`（完整保留原始 GUID 与 `Entrance.unity`、`ZiguiOrchard.prefab`、70 个材质及 `ZiguiMaterials.cs`）；进入 `Entrance.unity` 时 [ZiguiOrchardRuntimeBridge.cs](Assets/Scripts/Orchard/ZiguiOrchardRuntimeBridge.cs) 自动索引 90 棵橙树与 939 颗可采摘 `Pick_*` 果实，支持左键测试采摘与一键返回首页。
-* **URP 材质提示**：若工程运行在 URP 下看到果园材质偏粉，打开 Unity 顶部菜单 **`Tools → Zigui Orchard → Use URP materials`** 即可一键切换；顶部 **`金橙智农`** 菜单也提供一键切场景与全量资源校验。
+* **完整体验链路（自动引导，Build Settings 已自动锁死）**：
+  1. **启动首页**：打开工程点击 Play 自动从 `Assets/Scenes/PrologueScene.unity` 启动，展示「金橙智农」高清封面（`StartScreen.png`），点击 **「进入体验 →」**（或按 `Enter`/`Space`）平滑淡入前情提要。
+  2. **三幕嵌入视频前情提要**：由 [OrchardStoryRecapController.cs](Assets/Scripts/StoryRecap/OrchardStoryRecapController.cs) 驱动，支持三幕 H.264 视频循环播放、圆角遮罩、高清 `<` / `>` 翻页箭头与键盘 `←`/`→`/`Space`/`Esc` 快捷键；第一二幕点 **「跳过剧情 »」**、第三幕点 **「立即体验 »」** 直接切入 3D 秭归果园场景。
+  3. **秭归果园 3D 实景与自由漫游**：已无损整合 `Assets/ZiguiOrchard/`（完整保留原始 GUID 与 70 个 Built-in 材质）；进入 `Entrance.unity` 后，[ZiguiOrchardRuntimeBridge.cs](Assets/Scripts/Orchard/ZiguiOrchardRuntimeBridge.cs) 与 [ZiguiOrchardCameraController.cs](Assets/Scripts/Orchard/ZiguiOrchardCameraController.cs) 自动挂载运行：
+     * **`WASD` / 方向键**：水平平滑漫游（自动贴合地形防穿地）；**`Shift`**：加速；**`Q / E`**：升降视角高度
+     * **按住鼠标右键拖动**：自由转动视角
+     * **左键点击橙子**：实时测试采摘（自动索引 90 棵橙树与 939 颗可采摘 `Pick_*` 果实）
+     * **顶部「« 返回首页」**：一键回到首页循环演示
 * **核心数据与多媒体路径**：
-  * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryShot1~3.mp4/.jpg` 等）
+  * 首页与前情提要：`Assets/StreamingAssets/StoryRecap/`（`StartScreen.png`、`StoryRecapBackdrop.png`、`StoryArrowPrev/Next.png`、`StoryShot1~3.mp4/.jpg` 等）
   * 果园坐标数据：`Assets/StreamingAssets/OrchardData/`（`Trees.csv`、`Fruit.csv`）
 
 ## 秭归果园 · Unity 接入

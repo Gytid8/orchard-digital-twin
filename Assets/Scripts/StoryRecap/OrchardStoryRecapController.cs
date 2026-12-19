@@ -11,104 +11,12 @@ using UnityEngine.Video;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 #endif
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
 
 namespace JinChengZhiNong.Story
 {
-    /// <summary>
-    /// Procedural crisp circular button & chevron graphic for prologue navigation controls.
-    /// </summary>
-    public sealed class OrchardCircleGraphic : MaskableGraphic
-    {
-        public enum Kind { Fill, Ring, ArrowLeft, ArrowRight }
-
-        [SerializeField] private Kind kind = Kind.Fill;
-
-        public void SetKind(Kind value)
-        {
-            kind = value;
-            raycastTarget = false;
-            SetVerticesDirty();
-        }
-
-        protected override void OnPopulateMesh(VertexHelper mesh)
-        {
-            mesh.Clear();
-            Rect r = GetPixelAdjustedRect();
-            if (r.width <= 0f || r.height <= 0f) return;
-
-            Vector2 center = r.center;
-            float radius = Mathf.Min(r.width, r.height) * 0.5f;
-            switch (kind)
-            {
-                case Kind.Fill:
-                    AddDisc(mesh, center, radius, color, 36);
-                    break;
-                case Kind.Ring:
-                    AddRing(mesh, center, Mathf.Max(0f, radius - Mathf.Max(2f, radius * 0.10f)), radius, color, 36);
-                    break;
-                case Kind.ArrowLeft:
-                    AddArrow(mesh, center, radius * 0.42f, -1f, color);
-                    break;
-                case Kind.ArrowRight:
-                    AddArrow(mesh, center, radius * 0.42f, 1f, color);
-                    break;
-            }
-        }
-
-        private static void AddDisc(VertexHelper mesh, Vector2 c, float r, Color tint, int segs)
-        {
-            int centerIdx = mesh.currentVertCount;
-            mesh.AddVert(c, tint, Vector2.zero);
-            for (int i = 0; i <= segs; i++)
-            {
-                float a = i * (Mathf.PI * 2f / segs);
-                mesh.AddVert(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r, tint, Vector2.zero);
-            }
-            for (int i = 0; i < segs; i++)
-                mesh.AddTriangle(centerIdx, centerIdx + 1 + i + 1, centerIdx + 1 + i);
-        }
-
-        private static void AddRing(VertexHelper mesh, Vector2 c, float inner, float outer, Color tint, int segs)
-        {
-            int start = mesh.currentVertCount;
-            for (int i = 0; i <= segs; i++)
-            {
-                float a = i * (Mathf.PI * 2f / segs);
-                Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                mesh.AddVert(c + dir * inner, tint, Vector2.zero);
-                mesh.AddVert(c + dir * outer, tint, Vector2.zero);
-            }
-            for (int i = 0; i < segs; i++)
-            {
-                int k = start + i * 2;
-                mesh.AddTriangle(k, k + 1, k + 3);
-                mesh.AddTriangle(k, k + 3, k + 2);
-            }
-        }
-
-        private static void AddArrow(VertexHelper mesh, Vector2 c, float s, float dir, Color tint)
-        {
-            float w = s * 0.34f;
-            Vector2 tip = c + new Vector2(dir * s * 0.65f, 0f);
-            Vector2 backTop = c + new Vector2(-dir * s * 0.42f, s * 0.85f);
-            Vector2 backBot = c + new Vector2(-dir * s * 0.42f, -s * 0.85f);
-            Vector2 innerTip = tip - new Vector2(dir * w * 1.15f, 0f);
-            AddQuad(mesh, backTop, backTop + new Vector2(dir * w, 0f), tip, innerTip, tint);
-            AddQuad(mesh, innerTip, tip, backBot + new Vector2(dir * w, 0f), backBot, tint);
-        }
-
-        private static void AddQuad(VertexHelper mesh, Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color tint)
-        {
-            int idx = mesh.currentVertCount;
-            mesh.AddVert(a, tint, Vector2.zero);
-            mesh.AddVert(b, tint, Vector2.zero);
-            mesh.AddVert(c, tint, Vector2.zero);
-            mesh.AddVert(d, tint, Vector2.zero);
-            mesh.AddTriangle(idx, idx + 1, idx + 2);
-            mesh.AddTriangle(idx, idx + 2, idx + 3);
-        }
-    }
-
     /// <summary>
     /// Subtle hover glow and gentle idle pulse for the Start Screen "进入体验 →" button.
     /// </summary>
@@ -138,6 +46,26 @@ namespace JinChengZhiNong.Story
                 c.a = Mathf.Lerp(c.a, targetAlpha, Time.unscaledDeltaTime * 10f);
                 glowImage.color = c;
             }
+        }
+    }
+
+    /// <summary>
+    /// Smooth hover scale feedback for circular nav arrows and CTA buttons.
+    /// </summary>
+    public sealed class OrchardHoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        private Button button;
+        private bool hovered;
+
+        private void Awake() => button = GetComponent<Button>();
+        public void OnPointerEnter(PointerEventData eventData) => hovered = true;
+        public void OnPointerExit(PointerEventData eventData) => hovered = false;
+
+        private void Update()
+        {
+            bool active = hovered && (!button || button.interactable);
+            float s = active ? 1.09f : 1.0f;
+            transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * s, Time.unscaledDeltaTime * 12f);
         }
     }
 
@@ -239,8 +167,8 @@ namespace JinChengZhiNong.Story
     /// <summary>
     /// 金橙智农 · 完整入口控制器：
     /// 阶段 1：启动首页（Codex「金橙智农」高清概念页 + 悬停发光「进入体验 →」按钮）
-    /// 阶段 2：三幕嵌入视频前情提要（H.264 视频 + 圆角遮罩 + 暖橙磨砂叙事卡片）
-    /// 阶段 3：自动平滑切入队友上传的秭归果园 3D 场景（Assets/ZiguiOrchard/Entrance.unity）
+    /// 阶段 2：三幕嵌入视频前情提要（H.264 视频 + 圆角遮罩 + 外层清晰翻页箭头 + 暖橙磨砂叙事卡片）
+    /// 阶段 3：点击「立即体验 »」或「跳过剧情 »」直接切入 3D 秭归果园场景（Assets/ZiguiOrchard/Entrance.unity）
     /// </summary>
     public sealed class OrchardStoryRecapController : MonoBehaviour
     {
@@ -253,11 +181,13 @@ namespace JinChengZhiNong.Story
             public string ClipBaseName;
         }
 
+        private const string DefaultOrchardScenePath = "Assets/ZiguiOrchard/Entrance.unity";
+
         [Header("流程衔接设置")]
         [Tooltip("是否先显示「金橙智农」启动首页（点“进入体验 →”再进入三幕前情提要）")]
         public bool showStartScreenFirst = true;
 
-        [Tooltip("点击“跳过剧情”或第三幕“开启第一关”后自动跳转的场景名（默认跳转到秭归果园 Entrance 场景）")]
+        [Tooltip("点击“跳过剧情”或第三幕“立即体验 »”后直接进入的 3D 场景名（默认 Entrance）")]
         public string nextSceneName = "Entrance";
 
         [Tooltip("播放 MP4 视频时是否开启视频自带音频")]
@@ -305,15 +235,14 @@ namespace JinChengZhiNong.Story
         private Button nextButton;
         private Button skipButton;
         private Button startStageButton;
-        private OrchardCircleGraphic prevFill;
-        private OrchardCircleGraphic prevRing;
-        private OrchardCircleGraphic prevArrow;
+        private Image prevButtonImage;
+        private Sprite prevEnabledSprite;
+        private Sprite prevDisabledSprite;
         private Text videoTagText;
         private Text eyebrowText;
         private Text bodyText;
         private RectTransform[] progressDots;
         private Image[] progressDotImages;
-        private GameObject completedBanner;
 
         private readonly List<Texture2D> loadedTextures = new List<Texture2D>();
         private readonly List<Sprite> loadedSprites = new List<Sprite>();
@@ -381,7 +310,7 @@ namespace JinChengZhiNong.Story
                 return;
             }
 
-            if (goSkip) SkipPrologue();
+            if (goSkip) Enter3DOrchardScene();
             else if (goPrev) PrevAct();
             else if (goNext) NextAct();
         }
@@ -402,9 +331,8 @@ namespace JinChengZhiNong.Story
             prologueGroup.interactable = false;
             PlayAct(0, false);
 
-            // Keep start screen on top and fade it away smoothly
             startScreenGroup.transform.SetAsLastSibling();
-            const float dur = 0.42f;
+            const float dur = 0.40f;
             for (float t = 0f; t < dur; t += Time.unscaledDeltaTime)
             {
                 startScreenGroup.alpha = Mathf.Lerp(1f, 0f, Mathf.SmoothStep(0f, 1f, t / dur));
@@ -432,7 +360,7 @@ namespace JinChengZhiNong.Story
             if (currentActIndex < acts.Length - 1)
                 PlayAct(currentActIndex + 1, true);
             else
-                SkipPrologue();
+                Enter3DOrchardScene();
         }
 
         public void PlayAct(int index, bool animate = true)
@@ -456,9 +384,11 @@ namespace JinChengZhiNong.Story
             bool isLast = currentActIndex >= acts.Length - 1;
 
             if (prevButton) prevButton.interactable = canPrev;
-            if (prevFill) prevFill.color = canPrev ? new Color32(255, 248, 232, 244) : new Color32(242, 234, 224, 155);
-            if (prevRing) prevRing.color = canPrev ? new Color32(232, 146, 26, 255) : new Color32(196, 174, 146, 180);
-            if (prevArrow) prevArrow.color = canPrev ? new Color32(92, 38, 6, 255) : new Color32(120, 104, 88, 180);
+            if (prevButtonImage)
+            {
+                prevButtonImage.sprite = canPrev ? prevEnabledSprite : prevDisabledSprite;
+                prevButtonImage.color = Color.white;
+            }
 
             if (skipButton) skipButton.gameObject.SetActive(!isLast);
             if (startStageButton) startStageButton.gameObject.SetActive(isLast);
@@ -472,7 +402,9 @@ namespace JinChengZhiNong.Story
             }
         }
 
-        public void SkipPrologue()
+        public void SkipPrologue() => Enter3DOrchardScene();
+
+        public void Enter3DOrchardScene()
         {
             if (finished || transitioning) return;
             finished = true;
@@ -482,33 +414,56 @@ namespace JinChengZhiNong.Story
             if (skipButton) skipButton.interactable = false;
             if (startStageButton) startStageButton.interactable = false;
 
-            StartCoroutine(FinishSequence());
+            StartCoroutine(LoadOrchardSceneSequence());
         }
 
-        private IEnumerator FinishSequence()
+        private IEnumerator LoadOrchardSceneSequence()
         {
-            if (!string.IsNullOrEmpty(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
+            if (rootGroup)
             {
-                if (rootGroup)
+                const float fadeDur = 0.30f;
+                for (float t = 0f; t < fadeDur; t += Time.unscaledDeltaTime)
                 {
-                    const float fadeDur = 0.35f;
-                    for (float t = 0f; t < fadeDur; t += Time.unscaledDeltaTime)
-                    {
-                        rootGroup.alpha = Mathf.Lerp(1f, 0f, t / fadeDur);
-                        yield return null;
-                    }
-                    rootGroup.alpha = 0f;
+                    rootGroup.alpha = Mathf.Lerp(1f, 0f, t / fadeDur);
+                    yield return null;
                 }
-                OnPrologueCompleted?.Invoke();
-                SceneManager.LoadScene(nextSceneName);
-                yield break;
+                rootGroup.alpha = 0f;
             }
 
             OnPrologueCompleted?.Invoke();
-            Debug.LogWarning($"[OrchardPrologue] 未在 Build Settings 找到目标场景 '{nextSceneName}'，请在 File -> Build Profiles 确认已添加 Entrance.unity。");
 
-            if (completedBanner) completedBanner.SetActive(true);
-            yield return null;
+            string target = string.IsNullOrWhiteSpace(nextSceneName) ? "Entrance" : nextSceneName.Trim();
+
+            // 1. Primary path: Load by configured scene name if registered in Build Settings
+            if (Application.CanStreamedLevelBeLoaded(target))
+            {
+                SceneManager.LoadScene(target, LoadSceneMode.Single);
+                yield break;
+            }
+
+            // 2. Fallback: Load by full path if registered
+            if (Application.CanStreamedLevelBeLoaded(DefaultOrchardScenePath))
+            {
+                SceneManager.LoadScene(DefaultOrchardScenePath, LoadSceneMode.Single);
+                yield break;
+            }
+
+            // 3. Fallback: Load Build Index 1 if available
+            if (SceneManager.sceneCountInBuildSettings > 1)
+            {
+                SceneManager.LoadScene(1, LoadSceneMode.Single);
+                yield break;
+            }
+
+#if UNITY_EDITOR
+            // 4. Editor failsafe: Directly open Assets/ZiguiOrchard/Entrance.unity in Play Mode even if Build Settings were reset
+            if (File.Exists(DefaultOrchardScenePath))
+            {
+                EditorSceneManager.LoadSceneInPlayMode(DefaultOrchardScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+                yield break;
+            }
+#endif
+            Debug.LogError($"[OrchardPrologue] 无法加载 3D 场景 '{target}'（{DefaultOrchardScenePath}），请检查 Build Settings。");
         }
 
         private void EnsureCameraAndEventSystem()
@@ -564,10 +519,7 @@ namespace JinChengZhiNong.Story
             fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
             fitter.aspectRatio = 16f / 9f;
 
-            // 1. Build 3-Act Prologue Layer
             BuildPrologueLayer(page, folder);
-
-            // 2. Build Codex Start Screen Layer (on top when enabled)
             BuildStartScreenLayer(page, folder);
         }
 
@@ -583,7 +535,6 @@ namespace JinChengZhiNong.Story
             startImg.texture = startTex;
             startImg.raycastTarget = true;
 
-            // Interactive hotspot precisely aligned over Codex's "进入体验 →" golden pill button
             var btnRect = CreateRect(startRect, "EnterExperienceButton", new Rect(0.326f, 0.112f, 0.348f, 0.132f));
             var glowSprite = LoadSprite(Path.Combine(folder, "StartButtonHoverGlow.png"));
             var glowImg = btnRect.gameObject.AddComponent<Image>();
@@ -620,9 +571,12 @@ namespace JinChengZhiNong.Story
             Sprite maskSprite = LoadSprite(Path.Combine(folder, "StoryVideoMask.png"));
             Sprite pillSprite = LoadSprite(Path.Combine(folder, "StoryPillWhite.png"));
             Sprite ctaSprite = LoadSprite(Path.Combine(folder, "StoryCtaButton.png"));
+            prevEnabledSprite = LoadSprite(Path.Combine(folder, "StoryArrowPrev.png"));
+            prevDisabledSprite = LoadSprite(Path.Combine(folder, "StoryArrowPrevDisabled.png"));
+            Sprite nextSprite = LoadSprite(Path.Combine(folder, "StoryArrowNext.png"));
             Texture2D vignetteTex = LoadTexture(Path.Combine(folder, "StoryVideoVignette.png"));
 
-            // Left rounded video slot
+            // Left rounded video slot (Mask ONLY clips the video & vignette, NOT the overlay buttons!)
             var videoHolder = CreateRect(proRect, "VideoRoundedClip", new Rect(48f / 1920f, (1080f - 842f) / 1080f, 864f / 1920f, 580f / 1080f));
             var maskImg = videoHolder.gameObject.AddComponent<Image>();
             if (maskSprite) maskImg.sprite = maskSprite;
@@ -645,32 +599,44 @@ namespace JinChengZhiNong.Story
                 vigImg.raycastTarget = false;
             }
 
-            // Bottom-left act pill inside video
-            var badgeRect = CreateRect(videoHolder, "ActBadge", new Rect(20f / 864f, 18f / 580f, 224f / 864f, 44f / 580f));
+            // Overlay controls placed DIRECTLY on proRect (outside Mask so always 100% visible & clickable!)
+            // Bottom-left act pill over video
+            var badgeRect = CreateRect(proRect, "ActBadge", new Rect((48f + 20f) / 1920f, (1080f - 842f + 18f) / 1080f, 224f / 1920f, 44f / 1080f));
             var badgeBg = badgeRect.gameObject.AddComponent<Image>();
             if (pillSprite) badgeBg.sprite = pillSprite;
-            badgeBg.color = new Color32(36, 15, 3, 180);
+            badgeBg.color = new Color32(36, 15, 3, 185);
             badgeBg.raycastTarget = false;
 
             var dotRect = CreateRect(badgeRect, "Dot", new Rect(16f / 224f, 16f / 44f, 12f / 224f, 12f / 44f));
-            var dotGraphic = dotRect.gameObject.AddComponent<OrchardCircleGraphic>();
-            dotGraphic.SetKind(OrchardCircleGraphic.Kind.Fill);
-            dotGraphic.color = new Color32(255, 158, 27, 255);
+            var dotImg = dotRect.gameObject.AddComponent<Image>();
+            if (pillSprite) dotImg.sprite = pillSprite;
+            dotImg.color = new Color32(255, 158, 27, 255);
+            dotImg.raycastTarget = false;
 
             videoTagText = CreateText(badgeRect, "TagLabel", "第一幕 · 01 / 03",
                 new Rect(36f / 224f, 0f, 180f / 224f, 1f), boldFont, 19, FontStyle.Bold,
                 TextAnchor.MiddleLeft, new Color32(255, 240, 205, 255));
 
-            // Prev (<) and Next (>) circular buttons bottom-right inside video
-            prevButton = CreateCircleButton(videoHolder, "PrevActButton",
-                new Rect((864f - 140f) / 864f, 14f / 580f, 56f / 864f, 56f / 580f),
-                OrchardCircleGraphic.Kind.ArrowLeft,
-                out prevFill, out prevRing, out prevArrow, PrevAct);
+            // Crisp 64x64 circular Prev (<) and Next (>) PNG buttons at bottom-right of video card
+            var prevRect = CreateRect(proRect, "PrevActButton", new Rect((912f - 154f) / 1920f, (1080f - 842f + 16f) / 1080f, 64f / 1920f, 64f / 1080f));
+            prevButtonImage = prevRect.gameObject.AddComponent<Image>();
+            prevButtonImage.sprite = prevDisabledSprite;
+            prevButtonImage.preserveAspect = true;
+            prevButton = prevRect.gameObject.AddComponent<Button>();
+            prevButton.targetGraphic = prevButtonImage;
+            prevButton.transition = Selectable.Transition.None;
+            prevButton.onClick.AddListener(PrevAct);
+            prevRect.gameObject.AddComponent<OrchardHoverScale>();
 
-            nextButton = CreateCircleButton(videoHolder, "NextActButton",
-                new Rect((864f - 72f) / 864f, 14f / 580f, 56f / 864f, 56f / 580f),
-                OrchardCircleGraphic.Kind.ArrowRight,
-                out _, out _, out _, NextAct);
+            var nextRect = CreateRect(proRect, "NextActButton", new Rect((912f - 80f) / 1920f, (1080f - 842f + 16f) / 1080f, 64f / 1920f, 64f / 1080f));
+            var nextImg = nextRect.gameObject.AddComponent<Image>();
+            nextImg.sprite = nextSprite;
+            nextImg.preserveAspect = true;
+            nextButton = nextRect.gameObject.AddComponent<Button>();
+            nextButton.targetGraphic = nextImg;
+            nextButton.transition = Selectable.Transition.None;
+            nextButton.onClick.AddListener(NextAct);
+            nextRect.gameObject.AddComponent<OrchardHoverScale>();
 
             // Right editorial narrative card
             var rightCard = CreateRect(proRect, "RightStoryContent", new Rect(1008f / 1920f, (1080f - 835f) / 1080f, 864f / 1920f, 660f / 1080f));
@@ -698,47 +664,41 @@ namespace JinChengZhiNong.Story
 
             BuildProgressDots(rightCard, pillSprite);
 
-            // Bottom-right Skip link (Acts 1–2)
-            var skipRect = CreateRect(proRect, "SkipStoryButton", new Rect(1670f / 1920f, 52f / 1080f, 180f / 1920f, 54f / 1080f));
+            // Bottom-right Skip link (Acts 1–2 -> jumps straight to 3D Zigui Orchard!)
+            var skipRect = CreateRect(proRect, "SkipStoryButton", new Rect(1660f / 1920f, 48f / 1080f, 196f / 1920f, 60f / 1080f));
             var skipHit = skipRect.gameObject.AddComponent<Image>();
-            skipHit.color = Color.clear;
+            skipHit.color = new Color(1f, 1f, 1f, 0.01f);
+            skipHit.canvasRenderer.cullTransparentMesh = false;
             skipButton = skipRect.gameObject.AddComponent<Button>();
             skipButton.targetGraphic = skipHit;
             skipButton.transition = Selectable.Transition.None;
-            skipButton.onClick.AddListener(SkipPrologue);
+            skipButton.onClick.AddListener(Enter3DOrchardScene);
+            skipRect.gameObject.AddComponent<OrchardHoverScale>();
 
             CreateText(skipRect, "SkipLabel", "跳过剧情 »",
-                new Rect(0, 0.15f, 1, 0.85f), kaiFont, 30, FontStyle.Normal,
+                new Rect(0, 0.16f, 1, 0.84f), kaiFont, 30, FontStyle.Normal,
                 TextAnchor.MiddleRight, new Color32(92, 49, 18, 242));
 
-            var skipUnderline = CreateRect(skipRect, "SkipUnderline", new Rect(0.10f, 0.08f, 0.90f, 0.05f));
+            var skipUnderline = CreateRect(skipRect, "SkipUnderline", new Rect(0.14f, 0.08f, 0.86f, 0.05f));
             var skipLineImg = skipUnderline.gameObject.AddComponent<Image>();
             skipLineImg.color = new Color32(224, 134, 34, 195);
             skipLineImg.raycastTarget = false;
 
-            // Bottom-right Primary CTA button (Act 3)
-            var ctaRect = CreateRect(proRect, "StartStage1Button", new Rect(1592f / 1920f, 58f / 1080f, 256f / 1920f, 64f / 1080f));
+            // Bottom-right Primary CTA button (Act 3: 立即体验 » -> directly loads 3D Zigui Orchard!)
+            var ctaRect = CreateRect(proRect, "StartExperienceButton", new Rect(1592f / 1920f, 54f / 1080f, 256f / 1920f, 66f / 1080f));
             var ctaImg = ctaRect.gameObject.AddComponent<Image>();
             if (ctaSprite) ctaImg.sprite = ctaSprite;
             else ctaImg.color = OrangeActive;
             startStageButton = ctaRect.gameObject.AddComponent<Button>();
             startStageButton.targetGraphic = ctaImg;
-            startStageButton.onClick.AddListener(SkipPrologue);
+            startStageButton.transition = Selectable.Transition.None;
+            startStageButton.onClick.AddListener(Enter3DOrchardScene);
+            ctaRect.gameObject.AddComponent<OrchardHoverScale>();
 
-            CreateText(ctaRect, "CtaLabel", "开启第一关 »",
+            CreateText(ctaRect, "CtaLabel", "立即体验 »",
                 new Rect(0, 0, 1, 1), boldFont, 26, FontStyle.Bold,
                 TextAnchor.MiddleCenter, Color.white);
             startStageButton.gameObject.SetActive(false);
-
-            var doneRect = CreateRect(proRect, "CompletedBanner", new Rect(0.28f, 0.43f, 0.44f, 0.14f));
-            var doneBg = doneRect.gameObject.AddComponent<Image>();
-            if (pillSprite) doneBg.sprite = pillSprite;
-            doneBg.color = new Color32(42, 18, 5, 228);
-            CreateText(doneRect, "DoneText", "前情提要已结束 · 即将进入秭归果园\n（请确认 Build Settings 中已勾选 Entrance.unity）",
-                new Rect(0.06f, 0.10f, 0.88f, 0.80f), boldFont, 22, FontStyle.Normal,
-                TextAnchor.MiddleCenter, new Color32(255, 240, 210, 255));
-            completedBanner = doneRect.gameObject;
-            completedBanner.SetActive(false);
 
             posterTextures = new Texture2D[acts.Length];
             for (int i = 0; i < acts.Length; i++)
@@ -861,35 +821,6 @@ namespace JinChengZhiNong.Story
             txt.color = color;
             txt.raycastTarget = false;
             return txt;
-        }
-
-        private static Button CreateCircleButton(RectTransform parent, string name, Rect anchors,
-            OrchardCircleGraphic.Kind arrowKind,
-            out OrchardCircleGraphic fill, out OrchardCircleGraphic ring, out OrchardCircleGraphic arrow,
-            Action onClick)
-        {
-            var holder = CreateRect(parent, name, anchors);
-            var hit = holder.gameObject.AddComponent<Image>();
-            hit.color = Color.clear;
-
-            var btn = holder.gameObject.AddComponent<Button>();
-            btn.targetGraphic = hit;
-            btn.transition = Selectable.Transition.None;
-            btn.onClick.AddListener(() => onClick?.Invoke());
-
-            fill = CreateRect(holder, "Fill", new Rect(0, 0, 1, 1)).gameObject.AddComponent<OrchardCircleGraphic>();
-            fill.SetKind(OrchardCircleGraphic.Kind.Fill);
-            fill.color = new Color32(255, 248, 232, 244);
-
-            ring = CreateRect(holder, "Ring", new Rect(0, 0, 1, 1)).gameObject.AddComponent<OrchardCircleGraphic>();
-            ring.SetKind(OrchardCircleGraphic.Kind.Ring);
-            ring.color = new Color32(232, 146, 26, 255);
-
-            arrow = CreateRect(holder, "Arrow", new Rect(0, 0, 1, 1)).gameObject.AddComponent<OrchardCircleGraphic>();
-            arrow.SetKind(arrowKind);
-            arrow.color = new Color32(92, 38, 6, 255);
-
-            return btn;
         }
 
         private void OnDestroy()

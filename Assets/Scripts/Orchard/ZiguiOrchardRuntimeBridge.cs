@@ -11,6 +11,9 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 #endif
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
 
 namespace JinChengZhiNong.Orchard
 {
@@ -88,8 +91,18 @@ namespace JinChengZhiNong.Orchard
             Instance = this;
             IndexOrchardFruits();
             LoadTreesCsv();
+            EnsureCameraController();
             EnsureEventSystem();
             BuildOrchardHud();
+        }
+
+        private void EnsureCameraController()
+        {
+            Camera cam = Camera.main ? Camera.main : FindFirstObjectByType<Camera>();
+            if (cam && cam.GetComponent<ZiguiOrchardCameraController>() == null)
+            {
+                cam.gameObject.AddComponent<ZiguiOrchardCameraController>();
+            }
         }
 
         private void IndexOrchardFruits()
@@ -246,7 +259,7 @@ namespace JinChengZhiNong.Orchard
             bar.GetComponent<Image>().color = new Color32(42, 18, 5, 200);
 
             statusLabel = CreateHudText(barRt, "Status", "", new Rect(0.03f, 0.45f, 0.72f, 0.50f), uiFont, 22, new Color32(255, 232, 178, 255));
-            lastPickedLabel = CreateHudText(barRt, "Hint", "左键点击场景中橙子可测试采摘索引（AI_HANDOFF 已接入）", new Rect(0.03f, 0.06f, 0.72f, 0.40f), uiFont, 17, new Color32(240, 218, 190, 225));
+            lastPickedLabel = CreateHudText(barRt, "Hint", "WASD 移动 · 按住鼠标右键转动视角 · Shift 加速 · 左键点击橙子采摘", new Rect(0.03f, 0.06f, 0.72f, 0.40f), uiFont, 16, new Color32(240, 218, 190, 225));
 
             // Back to Start/Prologue button
             var btnObj = new GameObject("BackToPrologueButton", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -261,6 +274,10 @@ namespace JinChengZhiNong.Orchard
             {
                 if (Application.CanStreamedLevelBeLoaded(prologueSceneName))
                     SceneManager.LoadScene(prologueSceneName);
+#if UNITY_EDITOR
+                else if (File.Exists("Assets/Scenes/PrologueScene.unity"))
+                    EditorSceneManager.LoadSceneInPlayMode("Assets/Scenes/PrologueScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
+#endif
             });
             var btnTxt = CreateHudText(btnRt, "Label", "« 返回首页", new Rect(0, 0, 1, 1), uiFont, 19, Color.white);
             btnTxt.alignment = TextAnchor.MiddleCenter;
